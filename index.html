@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Uzès en Commun — Plateforme Citoyenne, Alertes Auto &amp; IA Uzéa</title>
+  <meta name="theme-color" content="#92400E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Uzès en Commun" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314532D'/%3E%3Cpath d='M10 42 L24 22 L32 34 L42 18 L54 42' stroke='%23FFFFFF' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='4' fill='%23FBBF24'/%3E%3Cpath d='M10 50 Q21 45 32 50 T54 50' stroke='%2393C5FD' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --ales-green: #92400E;
+      --ales-green-dark: #78350F;
+      --ales-green-mid: #B45309;
+      --ales-green-soft: #FFFBEB;
+      --ales-stone: #FAF7F0;
+      --ales-stone-2: #ECEAE2;
+      --ales-border: #E2DED3;
+      --ales-ink: #1C1917;
+      --ales-muted: #57534E;
+      --ales-forest: #B45309;
+      --ales-forest-soft: #FFFBEB;
+      --ales-gardon: #1E3A5F;
+      --ales-gardon-soft: #EFF6FF;
+      --ales-mine: #B45309;
+      --ales-mine-soft: #FFFBEB;
+      --nimes-red: #92400E;
+      --nimes-red-dark: #78350F;
+      --nimes-red-soft: #FFFBEB;
+      --nimes-stone: #FAF7F0;
+      --nimes-stone-2: #ECEAE2;
+      --nimes-border: #E2DED3;
+      --nimes-ink: #1C1917;
+      --nimes-muted: #57534E;
+      --nav-height: 66px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #E6E4DC;
+      color: var(--nimes-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       ACCESSIBILITÉ : MODES GRAND TEXTE (Aa+) & TRÈS GRAND / MALVOYANTS (Aa++)
+       ===================================================================== */
+    .font-large {
+      font-size: 17px !important;
+      --nav-height: 72px;
+    }
+    .font-large .text-\[10px\] { font-size: 13px !important; line-height: 1.35 !important; }
+    .font-large .text-\[11px\] { font-size: 14px !important; line-height: 1.45 !important; }
+    .font-large .text-xs { font-size: 15.5px !important; line-height: 1.5 !important; }
+    .font-large .text-sm,
+    .font-large .text-\[14px\] { font-size: 17px !important; line-height: 1.45 !important; }
+    .font-large .text-\[15px\],
+    .font-large .text-\[16px\],
+    .font-large .text-base { font-size: 19px !important; line-height: 1.35 !important; }
+    .font-large .text-\[17px\] { font-size: 20px !important; }
+    .font-large input,
+    .font-large select,
+    .font-large textarea { font-size: 16px !important; }
+    .font-large .card-nimes { border-width: 1.5px; border-color: #CFC5B4; }
+
+    .font-xlarge {
+      font-size: 20px !important;
+      --nav-height: 78px;
+    }
+    .font-xlarge .text-\[10px\] { font-size: 15px !important; line-height: 1.35 !important; }
+    .font-xlarge .text-\[11px\] { font-size: 16.5px !important; line-height: 1.45 !important; }
+    .font-xlarge .text-xs { font-size: 18px !important; line-height: 1.55 !important; }
+    .font-xlarge .text-sm,
+    .font-xlarge .text-\[14px\] { font-size: 20px !important; line-height: 1.45 !important; }
+    .font-xlarge .text-\[15px\],
+    .font-xlarge .text-\[16px\],
+    .font-xlarge .text-base { font-size: 22px !important; line-height: 1.35 !important; }
+    .font-xlarge .text-\[17px\] { font-size: 23px !important; }
+    .font-xlarge input,
+    .font-xlarge select,
+    .font-xlarge textarea { font-size: 18px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+    .font-xlarge button { min-height: 40px; }
+    .font-xlarge .card-nimes {
+      border-width: 2px !important;
+      border-color: #1C1917 !important;
+      color: #000000;
+    }
+    .font-xlarge .text-\[\#57534E\],
+    .font-xlarge .text-\[\#78716C\] {
+      color: #292524 !important;
+    }
+    /* Sur la barre d'onglets, garder des libellés propres sans débordement en mode Aa++ */
+    .font-xlarge .bottom-nav .nav-label { font-size: 12px !important; line-height: 1.15 !important; }
+    .font-large .bottom-nav .nav-label { font-size: 11.5px !important; line-height: 1.15 !important; }
+
+    /* Mode Contraste Élevé (Malvoyants) */
+    .high-contrast {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    .high-contrast .card-nimes {
+      background: #FFFFFF !important;
+      border: 2px solid #000000 !important;
+      box-shadow: none !important;
+      color: #000000 !important;
+    }
+    .high-contrast .text-\[\#57534E\],
+    .high-contrast .text-\[\#78716C\],
+    .high-contrast .text-\[\#44403C\] {
+      color: #000000 !important;
+    }
+    .high-contrast .bottom-nav {
+      border-top: 2px solid #000000 !important;
+    }
+
+    .font-roman {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      letter-spacing: -0.015em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .roman-header-bg {
+      background: linear-gradient(150deg, #78350F 0%, #92400E 52%, #1E3A5F 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .roman-header-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.10;
+      background-image: linear-gradient(135deg, transparent 42%, #FDE68A 43%, #FDE68A 45%, transparent 46%),
+                        linear-gradient(225deg, transparent 42%, #93C5FD 43%, #93C5FD 45%, transparent 46%);
+      background-size: 44px 26px;
+      background-position: bottom;
+      background-repeat: repeat-x;
+      pointer-events: none;
+    }
+
+    .stage-wrapper {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 10px 24px;
+      background: radial-gradient(circle at 18% 0%, #FBF5E8 0%, #EAE2D2 100%);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 448px;
+      background: var(--nimes-stone);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.22), 0 0 0 6px #231F1D, 0 0 0 8px #4A423B;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 855px;
+      max-height: calc(100dvh - 76px);
+      position: relative;
+      transition: max-width 0.25s ease, border-radius 0.25s ease;
+    }
+
+    .app-shell.wide-mode {
+      max-width: 920px;
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(28, 25, 23, 0.14), 0 0 0 1px var(--nimes-border);
+      height: calc(100dvh - 76px);
+    }
+
+    @media (max-width: 640px) {
+      .stage-wrapper {
+        padding: 0;
+        min-height: 100dvh;
+        height: 100dvh;
+        background: var(--nimes-stone);
+      }
+      .desktop-toolbar { display: none !important; }
+      .app-shell,
+      .app-shell.wide-mode {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .app-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding-bottom: 108px;
+    }
+    .app-scroll::-webkit-scrollbar { width: 5px; }
+    .app-scroll::-webkit-scrollbar-thumb { background: #D5CBB9; border-radius: 99px; }
+
+    /* Barre de navigation basse toujours visible (élément flex, plus jamais masquée sur mobile) */
+    .bottom-nav {
+      flex-shrink: 0;
+      width: 100%;
+      background: #FFFFFF;
+      border-top: 1px solid var(--nimes-border);
+      box-shadow: 0 -4px 16px rgba(28, 25, 23, 0.07);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
+      z-index: 30;
+    }
+
+    .card-nimes {
+      background: #FFFFFF;
+      border: 1px solid var(--nimes-border);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
+    }
+
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .pill-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      color: #57534E;
+      transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-btn.active {
+      color: var(--nimes-red);
+      background-color: var(--nimes-red-soft);
+    }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2.5px;
+      border-radius: 99px;
+      background-color: var(--nimes-red);
+    }
+    .nav-btn:active { transform: scale(0.95); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeUp 0.22s ease-out; }
+
+    .toast-box {
+      position: absolute;
+      bottom: calc(var(--nav-height) + 74px + env(safe-area-inset-bottom, 0px));
+      left: 16px;
+      right: 16px;
+      z-index: 80;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Bouton flottant Uzéa bien surélevé au-dessus des onglets et confortable au pouce */
+    .ai-fab {
+      position: absolute;
+      right: 16px;
+      bottom: calc(var(--nav-height) + 22px + env(safe-area-inset-bottom, 0px));
+      z-index: 35;
+      min-height: 48px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #92400E 0%, #1E3A5F 100%);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 26px rgba(29, 62, 99, 0.38);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(29, 62, 99, 0.45); }
+    .ai-fab:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper">
+    <!-- Barre de vue desktop -->
+    <div class="desktop-toolbar w-full max-w-[920px] flex flex-wrap items-center justify-between gap-2 mb-3 px-2 text-xs text-[#57534E]">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#DFD6C7] font-semibold text-[#1C1917]">
+          <span class="w-2 h-2 rounded-full bg-[#92400E]"></span>
+          Uzès en Commun · CC Pays d’Uzès
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="openAdminOverlay()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 font-bold cursor-pointer">🛠️ Support Admin</button>
+        <button id="btnViewMobile" onclick="setShellMode('mobile')" class="px-2.5 py-1 rounded-lg bg-[#1C1917] text-white font-medium cursor-pointer">Vue Mobile</button>
+        <button id="btnViewWide" onclick="setShellMode('wide')" class="px-2.5 py-1 rounded-lg bg-white border border-[#DFD6C7] text-[#1C1917] font-medium cursor-pointer">Vue Large</button>
+      </div>
+    </div>
+
+    <!-- CHÂSSIS DE L'APPLICATION MOBILE -->
+    <div id="appShell" class="app-shell">
+
+      <!-- HEADER ALÉSIEN & CÉVENOL ÉPURÉ -->
+      <header class="roman-header-bg text-white px-3.5 pb-3 shrink-0 z-20" style="padding-top: calc(12px + env(safe-area-inset-top, 0px));">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 shadow-sm">
+              <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblème Uzès Tour Fenestrelle & Vallée de l'Eure">
+      <path d="M15 30V12C15 9.5 17 8 20 8C23 8 25 9.5 25 12V30" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17.5 15H22.5M17.5 20H22.5M17.5 25H22.5M12 30H28" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M6 34C11 31.5 15 31.5 20 34C25 36.5 29 36.5 34 34" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="font-roman text-[17px] font-bold tracking-tight leading-none text-white truncate">Uzès en Commun</h1>
+              <p class="text-[11px] text-white/85 mt-0.5 truncate">Uzès · Premier Duché · Pays d’Uzès (35 communes)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnHeaderDemo" onclick="toggleDemoTour()" title="Lancer la démonstration guidée" class="h-9 px-3 rounded-xl bg-white text-[#78350F] font-extrabold text-xs flex items-center gap-1 shadow-sm cursor-pointer">
+              <span aria-hidden="true">🎬</span>
+              <span>Démo</span>
+            </button>
+            <button onclick="openAlertsModal()" title="Mes alertes par quartier" aria-label="Mes alertes" class="relative w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center cursor-pointer">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span id="alertCountBadge" class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#FBBF24] text-[#1C1917] text-[10px] font-extrabold flex items-center justify-center tabular-nums">2</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- DÉPLIANT ACCESSIBILITÉ PERMANENT EN HAUT DE TOUTES LES PAGES -->
+      <div id="a11yBar" class="shrink-0 bg-white border-b border-[#E4DCCE] z-20">
+        <button
+          type="button"
+          id="btnA11yToggle"
+          onclick="toggleA11yDrawer()"
+          aria-expanded="false"
+          aria-controls="a11yPanel"
+          class="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left hover:bg-[#FAF8F4] cursor-pointer"
+        >
+          <span class="flex items-center gap-1.5 text-[11px] font-bold text-[#1E3A5F] min-w-0">
+            <span aria-hidden="true">♿</span>
+            <span class="truncate">Confort &amp; Accessibilité (Malvoyants, Seniors, Voix)</span>
+          </span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <span id="a11yActiveBadge" class="hidden px-2 py-0.5 rounded-full bg-[#FDE68A] text-[#1C1917] text-[10px] font-extrabold"></span>
+            <span id="a11yChevron" class="text-[11px] font-bold text-[#57534E]">Ouvrir ▾</span>
+          </span>
+        </button>
+
+        <div id="a11yPanel" class="hidden px-3.5 pb-3 pt-2 bg-[#FAF8F4] border-t border-[#ECE5D8] space-y-2.5 animate-fade">
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-[#1C1917]">Taille de l’écriture</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="btnFontNormal" onclick="setFontSize('normal', false)" class="py-2 px-2 rounded-xl text-xs font-bold cursor-pointer border bg-[#1C1917] text-white border-[#1C1917]">Aa Normal</button>
+              <button type="button" id="btnFontLarge" onclick="setFontSize('large', false)" class="py-2 px-2 rounded-xl text-sm font-bold cursor-pointer border bg-white text-[#1C1917] border-[#D8CEBE]">Aa+ Grand</button>
+              <button type="button" id="btnFontXLarge" onclick="setFontSize('xlarge', false)" class="py-2 px-2 rounded-xl text-base font-extrabold cursor-pointer border bg-white text-[#1C1917] border-[#D8CEBE]">Aa++ Très grand</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="btnContrastToggle" onclick="toggleHighContrast()" class="py-2 px-2.5 rounded-xl text-xs font-bold cursor-pointer border bg-white text-[#1C1917] border-[#D8CEBE]">👁️ Contraste fort</button>
+            <button type="button" id="btnPanelVoice" onclick="toggleAutoVoice()" class="py-2 px-2.5 rounded-xl text-xs font-bold cursor-pointer border bg-white text-[#1C1917] border-[#D8CEBE]">🔇 Voix auto</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button type="button" onclick="readCurrentPageAloud()" class="flex-1 py-2 px-2.5 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold cursor-pointer">▶ Lire cette page</button>
+            <button type="button" onclick="stopSpeaking()" class="py-2 px-2.5 rounded-xl bg-white border border-[#D8CEBE] text-[#92400E] text-xs font-bold cursor-pointer">⏹ Stop</button>
+            <button type="button" onclick="toggleA11yDrawer(false); openAiDrawer(); toggleVocalSimBar(true);" class="py-2 px-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A5F] text-xs font-bold cursor-pointer">🎧 Vocal</button>
+            <button type="button" onclick="sharePublicAppLink()" class="py-2 px-2.5 rounded-xl bg-white border border-[#D8CEBE] text-[#1C1917] text-xs font-bold cursor-pointer">🔗 Partager</button>
+            <button type="button" onclick="toggleA11yDrawer(false); openAdminOverlay();" class="py-2 px-2.5 rounded-xl bg-slate-900 text-emerald-300 text-xs font-bold cursor-pointer">🛠️ Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANDEAU D'ANNONCE OFFICIELLE (PILOTÉ PAR UZÉA SUPPORT PRO) -->
+      <div id="adminAlertBanner" class="hidden"></div>
+
+      <!-- BANDEAU DÉMO GUIDÉE INTERACTIVE (VISIBLE PENDANT LA VISITE GUIDÉE) -->
+      <div id="demoTourBanner" class="hidden shrink-0 bg-[#1C1917] text-white px-3.5 py-2.5 border-b border-[#3A3532] space-y-2 z-25 animate-fade">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span id="demoStepTag" class="inline-block px-2 py-0.5 rounded-full bg-[#92400E] text-white text-[10px] font-bold">Démo · Étape 1/6</span>
+            <h3 id="demoStepTitle" class="font-roman text-sm font-bold text-[#FDE68A] mt-1 leading-snug"></h3>
+            <p id="demoStepDesc" class="text-[11px] text-white/90 mt-0.5 leading-relaxed"></p>
+          </div>
+          <button onclick="stopDemoTour()" title="Quitter la démo" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold shrink-0 cursor-pointer">✕</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+          <div class="flex items-center gap-1.5">
+            <button onclick="prevDemoStep()" id="btnDemoPrev" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold cursor-pointer">← Préc.</button>
+            <button onclick="speakDemoStep()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold cursor-pointer" title="Écouter cette étape">🔊</button>
+          </div>
+          <button onclick="nextDemoStep()" id="btnDemoNext" class="px-3 py-1 rounded-lg bg-[#FDE68A] text-[#1C1917] text-[11px] font-extrabold cursor-pointer">Étape suivante →</button>
+        </div>
+      </div>
+
+      <!-- ZONE DE CONTENU SCROLLABLE -->
+      <main id="appScroll" class="app-scroll px-3.5 pt-3.5 space-y-3.5"></main>
+
+      <!-- BOUTON FLOTTANT IA UZÉA (SURÉLEVÉ ET FACILE À CLIQUER) -->
+      <button onclick="openAiDrawer()" class="ai-fab rounded-full flex items-center gap-2 text-sm font-extrabold cursor-pointer" aria-label="Discuter avec Uzéa IA">
+        <span aria-hidden="true">✨</span>
+        <span>Uzéa IA</span>
+      </button>
+
+      <!-- TOAST -->
+      <div id="toastContainer" class="toast-box hidden" role="status" aria-live="polite">
+        <div id="toastText" class="bg-[#1C1917] text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/10 text-center"></div>
+      </div>
+
+      <!-- MODAL GÉNÉRIQUE (DÉTAIL / ALERTES) -->
+      <div id="modalOverlay" class="hidden absolute inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-2">
+        <div id="modalContent" class="bg-[#FAF7F0] w-full max-h-[88%] rounded-2xl border border-[#DFD6C7] shadow-2xl flex flex-col overflow-hidden animate-fade"></div>
+      </div>
+
+      <!-- TIROIR CHAT ASSISTANT IA « UZÉA » -->
+      <div id="aiOverlay" class="hidden absolute inset-0 bg-black/45 flex items-end justify-center p-2" style="z-index: 55;">
+        <div class="bg-[#FAF7F0] w-full h-[88%] rounded-2xl border border-[#D8CEBE] shadow-2xl flex flex-col overflow-hidden animate-fade" role="dialog" aria-label="Chat avec Uzéa IA">
+          <div class="px-3.5 py-3 text-white flex items-center justify-between gap-2 shrink-0" style="background: linear-gradient(135deg, #92400E 0%, #1E3A5F 100%);">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-base shrink-0">✨</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-roman font-bold text-sm leading-tight">Uzéa IA</span>
+                  <span id="nemaEngineStatus" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[9.5px] font-bold">Mode Local</span>
+                </div>
+                <div class="text-[10px] text-white/85 truncate">Alertes Auto · Signalement · Budget · Uzès</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btnAiAutoVoice" onclick="toggleAutoVoice()" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer">🔇 Voix</button>
+              <button onclick="closeAiDrawer()" aria-label="Fermer" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer">✕</button>
+            </div>
+          </div>
+
+          <!-- Raccourcis thématiques Uzéa -->
+          <div class="px-3 py-2 bg-white border-b border-[#E4DCCE] flex gap-1.5 overflow-x-auto pill-scroll shrink-0">
+            <button onclick="nemaDeepNavigate({ tab: 'studio', subTab: 'signal', focusId: 'btnDetectGps', spotlightMsg: 'Signalement 15s prêt (Photo, GPS ou Texte)' })" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#92400E] text-white whitespace-nowrap cursor-pointer">⚡ Signaler</button>
+            <button onclick="aiQuickAction('code_foyer')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] whitespace-nowrap cursor-pointer">🔑 Code Foyer</button>
+            <button onclick="aiQuickAction('estimer')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] whitespace-nowrap cursor-pointer">💶 Estimer</button>
+            <button onclick="aiQuickAction('coup_de_pouce')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#1E3A5F] border border-[#BFDBFE] whitespace-nowrap cursor-pointer">🙋 Coup de pouce</button>
+            <button onclick="aiQuickAction('urgences')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] whitespace-nowrap cursor-pointer">🆘 Urgences</button>
+            <button onclick="aiQuickAction('guide')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1C1917] text-white whitespace-nowrap cursor-pointer">❓ Guide</button>
+          </div>
+
+          <!-- Traducteur de vocaux -->
+          <div id="vocalSimBar" class="hidden px-3 py-2 bg-[#EFF6FF] border-b border-[#BFDBFE] space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#1E3A5F]">
+              <span>🎧 Traduire &amp; transcrire un vocal citoyen :</span>
+              <button onclick="toggleVocalSimBar()" class="text-[#57534E] cursor-pointer">Fermer</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="simulateVocalMessage('ar')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇲🇦 Arabe (Écoles)</button>
+              <button onclick="simulateVocalMessage('es')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇪🇸 Espagnol (Sorties)</button>
+              <button onclick="simulateVocalMessage('en')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇬🇧 Anglais (Marché / Duché)</button>
+              <button onclick="simulateVocalMessage('fr_oral')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇫🇷 Vocal Senior (Sécheresse / Feu)</button>
+            </div>
+          </div>
+
+          <div id="aiMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs" role="log" aria-live="polite"></div>
+
+          <form onsubmit="sendAiMessage(event)" class="p-2.5 bg-white border-t border-[#E4DCCE] space-y-1.5 shrink-0">
+            <div class="flex gap-1.5">
+              <button type="button" id="btnMic" onclick="startVoiceDictation()" title="Dicter à voix haute" class="w-9 h-9 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] flex items-center justify-center text-sm shrink-0 cursor-pointer">🎙️</button>
+              <button type="button" onclick="toggleVocalSimBar()" title="Traduire un message vocal" class="w-9 h-9 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A5F] flex items-center justify-center text-sm shrink-0 cursor-pointer">🎧</button>
+              <input id="aiInput" type="text" required placeholder="Question sur Uzès, la Vallée de l’Eure, VigiEau, feu, budget..." class="flex-1 min-w-0 bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-2.5 py-2 text-xs outline-none focus:border-[#92400E]" />
+              <button type="submit" class="px-3 py-2 rounded-xl bg-[#92400E] hover:bg-[#78350F] text-white text-xs font-bold shrink-0 cursor-pointer">OK</button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-[#78716C] px-1">
+              <span>🎙️ Vocal · 🎧 Traduction · 🔊 Voix Non-Voyants</span>
+              <button type="button" onclick="stopSpeaking()" class="underline text-[#92400E] cursor-pointer">Stop voix</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TIROIR SUPPORT ADMIN PRO « UZÉA SUPPORT PRO » -->
+      <div id="adminOverlay" class="hidden absolute inset-0 bg-black/55 flex items-end justify-center p-2" style="z-index: 60;">
+        <div id="adminDialog" class="bg-slate-50 w-full h-[92%] rounded-2xl border border-slate-300 shadow-2xl flex flex-col overflow-hidden animate-fade" role="dialog" aria-label="Uzéa Support Pro Administrateur"></div>
+      </div>
+
+      <!-- NAVIGATION BASSE (6 ONGLETS — TOUJOURS VISIBLE SUR MOBILE) -->
+      <nav class="bottom-nav" aria-label="Navigation principale">
+        <button onclick="switchTab('feed')" data-tab="feed" class="nav-btn active cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Quartiers</span>
+        </button>
+        <button onclick="switchTab('maville')" data-tab="maville" class="nav-btn cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Ma Ville</span>
+        </button>
+        <button onclick="switchTab('studio')" data-tab="studio" class="nav-btn cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Proposer</span>
+        </button>
+        <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Budget</span>
+          <span id="budgetBadge" class="hidden absolute top-0.5 right-1.5 w-4 h-4 rounded-full bg-[#92400E] text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button onclick="switchTab('events')" data-tab="events" class="nav-btn cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Maire</span>
+        </button>
+        <button onclick="switchTab('inclusion')" data-tab="inclusion" class="nav-btn cursor-pointer">
+          <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="nav-label text-[10.5px] font-bold leading-tight truncate max-w-full">Accès</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. RÉFÉRENTIELS QUARTIERS D’ALÈS, PORTAIL MA VILLE & BASE CIVIQUE SOURCÉE
+    // =========================================================================
+    const QUARTERS = [
+      {
+            "key": "centre",
+            "short": "Centre / Place aux Herbes / Duché",
+            "full": "Uzès · Centre Historique / Place aux Herbes / Duché / Fenestrelle",
+            "color": "#92400E",
+            "bg": "#FFFBEB"
+      },
+      {
+            "key": "eure",
+            "short": "Vallée de l’Eure / Alzon / Aqueduc",
+            "full": "Uzès · Vallée de l’Eure / Source / Vestiges Aqueduc Romain",
+            "color": "#1E3A5F",
+            "bg": "#EFF6FF"
+      },
+      {
+            "key": "stfirmin",
+            "short": "Saint-Firmin / Mayac / Gisfort",
+            "full": "Uzès · Saint-Firmin / Mayac / Gisfort / Parc du Duché",
+            "color": "#2F5233",
+            "bg": "#ECFDF5"
+      },
+      {
+            "key": "charrettes",
+            "short": "Pont des Charrettes / Rte de Nîmes",
+            "full": "Uzès · Pont des Charrettes / Route de Nîmes / Haribo",
+            "color": "#B45309",
+            "bg": "#FEF3C7"
+      },
+      {
+            "key": "amandiers",
+            "short": "Les Amandiers / Rte d’Uzès",
+            "full": "Uzès · Les Amandiers / Route d’Uzès / Complexe Sportif",
+            "color": "#6D4C41",
+            "bg": "#F6EFEA"
+      },
+      {
+            "key": "nord",
+            "short": "Pays Nord (St-Quentin-la-Poterie)",
+            "full": "Pays d’Uzès Nord · Saint-Quentin-la-Poterie / Vallabrix / La Capelle",
+            "color": "#0F766E",
+            "bg": "#F0FDFA"
+      },
+      {
+            "key": "sud",
+            "short": "Pays Sud (St-Maximin / Sanilhac)",
+            "full": "Pays d’Uzès Sud · Saint-Maximin / Sanilhac-Sagriès / Gorges du Gardon",
+            "color": "#2B5B84",
+            "bg": "#EDF4FA"
+      },
+      {
+            "key": "ouest",
+            "short": "Pays Ouest (Montaren / Blauzac)",
+            "full": "Pays d’Uzès Ouest · Montaren-et-Saint-Médiers / Blauzac / Arpaillargues",
+            "color": "#4338CA",
+            "bg": "#EEF2FF"
+      }
+];
+
+    const DOMAINS = ['Eau & Fraîcheur', 'Mobilité', 'Solidarité & Communs', 'Culture & Patrimoine', 'Budget Participatif', 'Rencontres Maire'];
+
+    function getQuarter(key) {
+      return QUARTERS.find(q => q.key === key) || { key: 'all', short: '35 communes', full: 'CC Pays d’Uzès (35 communes)', color: '#1C1917', bg: '#FAF7F0' };
+    }
+
+    const CITY_CATEGORIES = [
+      { key: 'all', label: 'Tout', icon: '⛰️' },
+      { key: 'sorties', label: 'Sorties & Culture', icon: '🎭' },
+      { key: 'sport', label: 'Sport & Nature', icon: '🏊' },
+      { key: 'assos', label: 'Associations & Seniors', icon: '🤝' },
+      { key: 'ecoles', label: 'Écoles & Démarches', icon: '🎒' },
+      { key: 'agglo', label: 'CC Pays d’Uzès (Eau, Bus, Tri)', icon: '🚌' },
+      { key: 'jeparticipe', label: 'Concertation & Mag', icon: '🗳️' }
+    ];
+
+    const CITY_DIRECTORY = [
+      {
+            "id": "mv1",
+            "cat": "sorties",
+            "territoryKey": "centre",
+            "badge": "Premier Duché",
+            "title": "Château Ducal d’Uzès, Tour Fenestrelle & Cathédrale Saint-Théodorit",
+            "desc": "Cœur patrimonial du Premier Duché de France, secteur sauvegardé remarquable, visites culturelles et orgues historiques.",
+            "practical": "Place du Duché · Secteur piéton",
+            "sourceLabel": "uzes.fr · Patrimoine",
+            "url": "https://www.uzes.fr/"
+      },
+      {
+            "id": "mv2",
+            "cat": "sorties",
+            "territoryKey": "centre",
+            "badge": "Marchés Réputés",
+            "title": "Marchés d’Uzès (Mercredi & Samedi Place aux Herbes) & Truffe",
+            "desc": "Marché provençal emblématique sous les arcades : producteurs locaux, huile d’olive, vins Duché d’Uzès et fête de la Truffe.",
+            "practical": "Mercredi (producteurs) & Samedi matin · Parkings périphériques",
+            "sourceLabel": "uzes-pontdugard.com",
+            "url": "https://www.uzes-pontdugard.com/"
+      },
+      {
+            "id": "mv3",
+            "cat": "sorties",
+            "territoryKey": "eure",
+            "badge": "Nature & Fraîcheur",
+            "title": "Vallée de l’Eure, Source de l’Aqueduc de Nîmes & Jardin Médiéval",
+            "desc": "Poumon vert au pied d’Uzès le long de l’Alzon : point de départ de l’aqueduc du Pont du Gard, aires de pique-nique et fraîcheur.",
+            "practical": "Accès libre · Vigilance feu de forêt / sécheresse l’été",
+            "sourceLabel": "uzes.fr · Nature",
+            "url": "https://www.uzes.fr/"
+      },
+      {
+            "id": "mv4",
+            "cat": "sorties",
+            "territoryKey": "centre",
+            "badge": "Culture & Cinéma",
+            "title": "Médiathèque du Pays d’Uzès, Cinéma Le Capitol & L’Ombrière",
+            "desc": "Médiathèque climatisée, cinéma 3 salles (11 rue Xavier-Sigalon), salle de spectacles L’Ombrière et Festival Uzès Danse.",
+            "practical": "Centre-ville & Pays d’Uzès",
+            "sourceLabel": "ccpaysduzes.fr · Culture",
+            "url": "https://www.ccpaysduzes.fr/"
+      },
+      {
+            "id": "mv5",
+            "cat": "sport",
+            "territoryKey": "amandiers",
+            "badge": "Sport & Plein Air",
+            "title": "Piscine Intercommunale, Haras National & Gorges du Gardon",
+            "desc": "Bassin intercommunal, activités équestres au Haras d’Uzès, randonnées Gorges du Gardon et projet Voie Verte vers Remoulins.",
+            "practical": "Uzès & Pays d’Uzès · Vigilance massif l’été",
+            "sourceLabel": "ccpaysduzes.fr · Sport",
+            "url": "https://www.ccpaysduzes.fr/"
+      },
+      {
+            "id": "mv6",
+            "cat": "sorties",
+            "territoryKey": "nord",
+            "badge": "Métiers d’Art",
+            "title": "Saint-Quentin-la-Poterie (Capitale Céramique) & Musée Haribo",
+            "desc": "Ateliers de céramistes, Musée de la Poterie Méditerranéenne (Nord) et Musée du Bonbon Haribo (Pont des Charrettes).",
+            "practical": "5 min du centre d’Uzès",
+            "sourceLabel": "uzes-pontdugard.com",
+            "url": "https://www.uzes-pontdugard.com/"
+      },
+      {
+            "id": "mv7",
+            "cat": "assos",
+            "territoryKey": "centre",
+            "badge": "Solidarité & Seniors",
+            "title": "CCAS d’Uzès, Registre Canicule & Maison des Associations",
+            "desc": "Accompagnement social, registre seniors/personnes isolées, portage de repas et vie associative uzétienne.",
+            "practical": "1 Place du Duché · 04 66 03 48 48",
+            "sourceLabel": "uzes.fr · CCAS",
+            "url": "https://www.uzes.fr/"
+      },
+      {
+            "id": "mv8",
+            "cat": "ecoles",
+            "territoryKey": "all",
+            "badge": "Famille & Éducation",
+            "title": "Écoles, Cantines Bio Uzège, Crèches & Lycée Charles-Gide",
+            "desc": "Inscriptions scolaires, menus cantines bio/locaux, accueils de loisirs et vie scolaire sur Uzès.",
+            "practical": "Mairie d’Uzès · 04 66 03 48 48",
+            "sourceLabel": "uzes.fr · Enfance",
+            "url": "https://www.uzes.fr/"
+      },
+      {
+            "id": "mv9",
+            "cat": "ecoles",
+            "territoryKey": "centre",
+            "badge": "Mairie & ABF",
+            "title": "Mairie d’Uzès (CNI, Passeport, Urbanisme ABF & Argiles RGA)",
+            "desc": "État civil, rendez-vous titres, urbanisme secteur sauvegardé (ABF) et infos retrait-gonflement des argiles (96 % des bâtis).",
+            "practical": "1 Place du Duché · 04 66 03 48 48",
+            "sourceLabel": "uzes.fr & Géorisques",
+            "url": "https://www.uzes.fr/"
+      },
+      {
+            "id": "mv10",
+            "cat": "agglo",
+            "territoryKey": "charrettes",
+            "badge": "Transports liO",
+            "title": "Cars liO Occitanie (115 Avignon/Alès, 121/152 Nîmes, 126 Gare TGV)",
+            "desc": "Liaisons régulières vers Nîmes, Gare TGV Nîmes-Pont-du-Gard (ligne 126), Alès et Avignon + covoiturage Uzège.",
+            "practical": "Esplanade Maréchal-de-Lattre · 1,50 €–2 €",
+            "sourceLabel": "lio-occitanie.fr",
+            "url": "https://www.lio-occitanie.fr/"
+      },
+      {
+            "id": "mv11",
+            "cat": "agglo",
+            "territoryKey": "eure",
+            "badge": "Eau & Sécheresse Auto",
+            "title": "VigiEau Sécheresse (INSEE 30334), Source de l’Eure & Prévention Feu",
+            "desc": "Restrictions eau automatiques en direct, protection de la Source de l’Eure, accès massifs garrigue et Obligations Légales de Débroussaillement (OLD).",
+            "practical": "Mis à jour automatiquement (État / Préfecture)",
+            "sourceLabel": "vigieau.gouv.fr · Uzès",
+            "url": "https://vigieau.gouv.fr/"
+      },
+      {
+            "id": "mv12",
+            "cat": "agglo",
+            "territoryKey": "all",
+            "badge": "Déchets & Transition",
+            "title": "Déchèteries CC Pays d’Uzès, Composteurs & Rénovation Énergétique",
+            "desc": "Collecte sélective, déchèteries des 35 communes, compostage partagé et permanences France Rénov’ Uzège.",
+            "practical": "CC Pays d’Uzès · 04 66 03 09 00",
+            "sourceLabel": "ccpaysduzes.fr",
+            "url": "https://www.ccpaysduzes.fr/"
+      }
+];
+
+    const CIVIC_KB = [
+      {
+        id: 'constitution',
+        keywords: ['constitution', 'article 89', 'réviser', 'reviser', '6e republique', 'conseil constitutionnel', 'referendum', 'référendum'],
+        title: 'La Constitution de 1958 & sa révision',
+        answer: 'La Constitution du 4 octobre 1958 est la norme suprême en France. Elle organise la séparation des pouvoirs et protège les droits fondamentaux (DDHC 1789, Préambule 1946, Charte de l’environnement 2004).\n\n**Révision (Article 89) :** initiative du Président (sur proposition du Premier ministre) ou des parlementaires → vote identique par l’Assemblée et le Sénat → validation par **référendum** (ou Congrès aux 3/5e pour un projet présidentiel). La forme républicaine ne peut faire l’objet d’une révision.',
+        sources: [
+          { label: 'Légifrance — Art. 89', url: 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000019240655' },
+          { label: 'Conseil constitutionnel', url: 'https://www.conseil-constitutionnel.fr/la-constitution/peut-on-modifier-la-constitution' },
+          { label: 'Vie-publique.fr', url: 'https://www.vie-publique.fr/fiches/19594-quelle-est-la-procedure-de-revision-de-la-constitution-de-1958' }
+        ]
+      },
+      {
+        id: 'droits_devoirs',
+        keywords: ['droit', 'droits', 'devoir', 'devoirs', 'citoyen', 'ddhc', 'liberté', 'liberte', 'expression', 'environnement', 'juré'],
+        title: 'Droits et Devoirs du citoyen en France',
+        answer: '**Droits fondamentaux :** égalité devant la loi (DDHC 1789), liberté d’expression (dans les limites de la loi : hors diffamation/haine), droit de vote dès 18 ans, droit de pétition, protection des données (RGPD), droit à un environnement équilibré (Charte 2004).\n\n**Devoirs civiques :** respect des lois et d’autrui, contribution fiscale selon ses facultés (art. 13 DDHC), participation à la justice (juré d’assises), et préservation de l’environnement.',
+        sources: [
+          { label: 'Vie-publique — Droits & Devoirs', url: 'https://www.vie-publique.fr/fiches/23849-quels-sont-les-droits-et-devoirs-du-citoyen' },
+          { label: 'Conseil constitutionnel — DDHC', url: 'https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/declaration-des-droits-de-l-homme-et-du-citoyen-de-1789' }
+        ]
+      },
+      {
+        id: 'quifaitquoi',
+        keywords: ['qui fait quoi', 'compétence', 'competence', 'ville vs', 'agglo', 'département', 'région', 'conseil municipal'],
+        title: 'Qui fait quoi à Uzès ? (Ville, Alès Agglo, Département, Région)',
+        answer: '• **Ville d’Uzès** (04 66 03 48 48) : écoles primaires, cantines, état civil (Mairie Prim), police municipale, parcs (Colombier, Ermitage), voirie communale, CCAS / Les Picholines.\n• **CC Pays d’Uzès — 71 communes** (04 66 03 09 00) : transports **Ales’Y**, eau & assainissement (**REAAL**), déchets/déchèteries, prévention crues du Gardon (GEMAPI / PAPI), Pôle Mécanique, piscines (Le Toboggan), médiathèques.\n• **Département du Gard** : collèges, RSA/MDPH, routes départementales.\n• **Région Occitanie** : lycées, trains TER (gare d’Uzès), formation.',
+        sources: [
+          { label: 'Ville d’Uzès & Alès Agglo', url: 'https://www.uzes.fr/' },
+          { label: 'Vie-publique — Décentralisation', url: 'https://www.vie-publique.fr/fiches/20168-quest-ce-que-la-decentralisation' }
+        ]
+      },
+      {
+        id: 'politique_democratie',
+        keywords: ['politique', 'ric', 'rip', 'démocratie', 'democratie', 'parlement', 'député', 'sénat', 'contre-pouvoir'],
+        title: 'Démocratie représentative & participation citoyenne',
+        answer: 'La France combine **démocratie représentative** (élections) et outils participatifs (Conseils de quartier, budgets participatifs, pétitions, RIP, conventions citoyennes). Le débat oppose l’extension d’outils directs (RIC) pour réduire la défiance (CEVIPOF) à la protection de la délibération parlementaire et des minorités.',
+        sources: [
+          { label: 'Vie-publique — Référendums', url: 'https://www.vie-publique.fr/lettre_essentiel/18' },
+          { label: 'CEVIPOF / CESE', url: 'https://www.lecese.fr/actualites/barometre-de-la-confiance-politique-du-cevipof-2026' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BARÈME OFFICIEL UZÉA — ESTIMATEUR DE BUDGET & FAISABILITÉ INDICATIVE
+    // =========================================================================
+    const BUDGET_BAREME = [
+      { keywords: ['fontaine', 'point d’eau', 'eau potable', 'brumisateur'], label: 'Fontaine d’eau potable / point fraîcheur (raccordement REAAL inclus)', unitCost: 15000, comp: 'Ville d’Uzès', check: 'Vérifier la proximité du réseau d’eau potable REAAL et l’évacuation.' },
+      { keywords: ['banc', 'assise', 'table', 'mobilier'], label: 'Mobilier urbain durable / bancs en pierre ou bois des Cévennes', unitCost: 8000, comp: 'Ville d’Uzès', check: 'Emprise sur domaine public et largeur libre PMR (1,40 m min.).' },
+      { keywords: ['arbre', 'forêt', 'foret', 'végétal', 'vegetal', 'jardin', 'parc', 'oasis', 'planter'], label: 'Plantation d’arbres / micro-forêt & désimperméabilisation', unitCost: 45000, comp: 'Ville d’Uzès', check: 'Vérifier les réseaux souterrains (eau/gaz/fibre) et l’arrosage des 3 premières années.' },
+      { keywords: ['ombrière', 'ombriere', 'voile', 'pergola', 'ombre'], label: 'Ombrières végétalisées ou voiles d’ombrage biosourcés', unitCost: 65000, comp: 'Ville d’Uzès', check: 'Étude de prise au vent et validation esthétique en centre ancien.' },
+      { keywords: ['piste', 'vélo', 'velo', 'cyclable', 'passerelle', 'trottinette'], label: 'Aménagement cyclable sécurisé & stationnements vélos', unitCost: 180000, comp: 'CC Pays d’Uzès', check: 'Continuité avec le schéma cyclable Alès Agglo et sécurisation des berges/carrefours.' },
+      { keywords: ['bus', 'navette', 'alesy', 'ales’y', 'transport'], label: 'Service de mobilité / arrêt équipé ou navette électrique Ales’Y', unitCost: 260000, comp: 'CC Pays d’Uzès', check: 'Coût de fonctionnement annuel (conducteurs/maintenance) à intégrer au réseau Ales’Y.' },
+      { keywords: ['cuisine', 'atelier', 'maison', 'local', 'salle', 'réparation', 'reparation', 'ressourcerie'], label: 'Aménagement d’un local partagé / Maison des Communs', unitCost: 175000, comp: 'Ville d’Uzès', check: 'Disponibilité d’un local municipal vacant, normes ERP et convention associative.' },
+      { keywords: ['jeux', 'aire', 'sport', 'city', 'piscine', 'terrain'], label: 'Aire de jeux inclusive ou équipement sportif de proximité', unitCost: 115000, comp: 'Ville d’Uzès', check: 'Normes de sécurité NF, revêtement amortissant et gestion du bruit riverains.' },
+      { keywords: ['muret', 'pierre', 'restanque', 'inondation', 'pluie', 'citerne', 'gardon', 'crue', 'digue', 'berge'], label: 'Ouvrage écologique anti-ruissellement / prévention crues du Gardon', unitCost: 42000, comp: 'CC Pays d’Uzès', check: 'Cohérence avec le PAPI des Gardons / GEMAPI et contraintes PPRI.' },
+      { keywords: ['compost', 'déchet', 'dechet', 'tri', 'poubelle'], label: 'Site de compostage de quartier & sensibilisation tri', unitCost: 14000, comp: 'CC Pays d’Uzès', check: 'Identifier 2 habitants référents pour le suivi du composteur.' }
+    ];
+
+    function estimateBudgetAndFeasibility(title, desc, theme, territoryKey) {
+      const text = `${title || ''} ${desc || ''} ${theme || ''}`.toLowerCase();
+      const matched = BUDGET_BAREME.filter(b => b.keywords.some(k => text.includes(k)));
+
+      let breakdown = [];
+      let total = 0;
+      let comps = new Set();
+      let checks = [];
+
+      if (matched.length > 0) {
+        matched.slice(0, 3).forEach(m => {
+          breakdown.push({ label: m.label, cost: m.unitCost });
+          total += m.unitCost;
+          comps.add(m.comp);
+          checks.push(m.check);
+        });
+      } else {
+        const fallbackMap = {
+          'Eau & Fraîcheur': { label: 'Aménagement fraîcheur / végétalisation de secteur', cost: 45000, comp: 'Ville d’Uzès', check: 'Préciser l’emplacement exact et l’accès au réseau REAAL.' },
+          'Mobilité': { label: 'Aménagement mobilité douce & signalétique', cost: 120000, comp: 'CC Pays d’Uzès', check: 'Vérifier l’emprise voirie et la coordination Ales’Y.' },
+          'Solidarité & Communs': { label: 'Équipement collectif / lieu de quartier', cost: 95000, comp: 'Ville d’Uzès', check: 'Identifier les associations partenaires pour la gestion.' },
+          'Culture & Patrimoine': { label: 'Installation culturelle / valorisation cévenole', cost: 35000, comp: 'Ville d’Uzès', check: 'Respect des règles patrimoniales et accessibilité PMR.' }
+        };
+        const fb = fallbackMap[theme] || fallbackMap['Eau & Fraîcheur'];
+        breakdown.push({ label: fb.label, cost: fb.cost });
+        total = fb.cost;
+        comps.add(fb.comp);
+        checks.push(fb.check);
+      }
+
+      const studies = Math.round((total * 0.12) / 1000) * 1000;
+      breakdown.push({ label: 'Études techniques, sécurité & pose (~12%)', cost: studies });
+      total += studies;
+
+      const isHeritage = territoryKey === 'centre' || text.includes('cathédrale') || text.includes('cathedrale') || text.includes('fort vauban') || text.includes('rochebelle') || text.includes('mine témoin');
+      if (isHeritage) {
+        checks.unshift('Abords patrimoniaux (Centre historique / Cathédrale / Fort Vauban) : avis possible de l’Architecte des Bâtiments de France (ABF) — privilégier des dispositifs durables et réversibles.');
+      }
+      const isGardon = text.includes('gardon') || text.includes('quai') || text.includes('berge') || text.includes('passerelle') || text.includes('inond');
+      if (isGardon) {
+        checks.unshift('Zone sensible du Gardon d’Uzès : compatibilité PPRI / loi sur l’eau et coordination avec le PAPI des Gardons (CC Pays d’Uzès).');
+      }
+
+      let tier = '15000';
+      let tierLabel = 'Petit aménagement / Fontaine / Bancs (~15 000 €)';
+      if (total > 200000) { tier = '280000'; tierLabel = 'Aménagement cyclable / Lieu partagé (~280 000 €)'; }
+      else if (total > 75000) { tier = '120000'; tierLabel = 'Ombrières / Aire de jeux inclusive (~120 000 €)'; }
+      else if (total > 28000) { tier = '45000'; tierLabel = 'Micro-forêt / Végétalisation (~45 000 €)'; }
+
+      let feasibility = { level: 'Forte (réalisable < 12 mois)', color: '#92400E', bg: '#FFFBEB', border: '#FDE68A' };
+      if (total > 220000 || (isGardon && total > 90000)) {
+        feasibility = { level: 'Complexe (études approfondies / co-financement)', color: '#1E3A5F', bg: '#EFF6FF', border: '#BFDBFE' };
+      } else if (total > 75000 || isHeritage || isGardon) {
+        feasibility = { level: 'Moyenne (faisable avec ajustements techniques)', color: '#B45309', bg: '#FFFBEB', border: '#FDE68A' };
+      }
+
+      const lowEst = Math.round((total * 0.85) / 1000) * 1000;
+      const highEst = Math.round((total * 1.15) / 1000) * 1000;
+      const competence = comps.size > 1 ? 'Ville d’Uzès + CC Pays d’Uzès' : [...comps][0];
+
+      return {
+        estimatedTotal: total,
+        rangeLabel: `${formatEuro(lowEst)} à ${formatEuro(highEst)}`,
+        tier,
+        tierLabel,
+        competence,
+        feasibility,
+        breakdown,
+        checks: checks.slice(0, 3)
+      };
+    }
+
+    // =========================================================================
+    // 3. ÉTAT GLOBAL DE L'APPLICATION ALÈS EN COMMUN
+    // =========================================================================
+    const ACTUAL_TAX_100 = [
+      { key: 'ecoles', label: 'Écoles, Petite Enfance & Cantines Bio', actual: 24, avgCitizen: 26, color: '#92400E' },
+      { key: 'climat', label: 'Eau (REAAL), Crues Gardon, Déchets & Climat', actual: 22, avgCitizen: 28, color: '#0F766E' },
+      { key: 'mobilite', label: 'Mobilité, Vélo & Transports Ales’Y', actual: 18, avgCitizen: 19, color: '#1E3A5F' },
+      { key: 'culture', label: 'Culture (Cratère, Rochebelle, Mine) & Sport', actual: 15, avgCitizen: 11, color: '#B45309' },
+      { key: 'solidarite', label: 'Solidarité (CCAS, Seniors), Sécurité & Proximité', actual: 13, avgCitizen: 11, color: '#6D4C41' },
+      { key: 'admin', label: 'Administration & Numérique Souverain', actual: 8, avgCitizen: 5, color: '#78716C' }
+    ];
+
+    const state = {
+      activeTab: 'feed',
+      selectedQuarter: 'all',
+      onlyMyAlertsFilter: false,
+      feedTheme: 'all',
+      showFeedFilters: false,
+
+      maVilleCat: 'all',
+      maVilleSearch: '',
+
+      autoVoice: false,
+      fontSizeLevel: 'normal',
+      highContrast: false,
+      highContrastLarge: false,
+
+      demoActive: false,
+      demoStepIndex: 0,
+
+      budgetSubTab: 'vote',
+      inclusionSubTab: 'procuration',
+
+      userTax100: { ecoles: 26, climat: 28, mobilite: 18, culture: 11, solidarite: 12, admin: 5 },
+      userTaxSubmitted: false,
+
+      alerts: {
+        quarters: ['centre', 'eure'],
+        domains: ['Eau & Fraîcheur', 'Budget Participatif'],
+        channel: 'app_only'
+      },
+
+      budgetCap: 600000,
+      selectedBudgetIds: [101],
+      budgetSubmitted: false,
+      budgetReceipt: null,
+
+      procurationsUsed: 0,
+      maxProcurations: 2,
+      procurationsList: [],
+
+      studioStep: 1,
+      lastAiCheckMsg: '',
+      studioEstimate: null,
+      draft: {
+        title: '',
+        territory: 'centre',
+        theme: 'Eau & Fraîcheur',
+        constat: '',
+        beneficiaries: ['Familles & Enfants', 'Vivant & Biodiversité'],
+        publicAccess: true,
+        competence: 'Ville d’Uzès',
+        costTier: '45000',
+        costLabel: 'Micro-forêt / Végétalisation (~45 000 €)',
+        maintenance: '',
+        livingImpact: 'Positif — réduit les îlots de chaleur et préserve l’eau',
+        risksAndMitigation: ''
+      },
+
+      aiMessages: [
+        {
+          id: 'm0',
+          role: 'ai',
+          text: 'Bonjour ! Je suis **Uzéa**, l’assistante IA citoyenne d’**Alès & CC Pays d’Uzès (71 communes)**.\n\nJe peux :\n• **Estimer le budget et la faisabilité** de votre idée en 2 scénarios (*Optimiste* vs *Qualité-Prix Optimal & Écologique*) ;\n• Vous guider dans **Ma Ville** (Ales’Y, REAAL, Le Cratère, Mine Témoin, CH Alès-Cévennes, écoles, cantines, alertes Gardon) ;\n• Répondre sur vos **droits, démarches et la Constitution** avec sources officielles ;\n• **Corriger l’orthographe**, **parler aux non-voyants** (🔊) et **traduire vos vocaux** (🎙️ / 🎧).',
+          sources: [
+            { label: 'uzes.fr', url: 'https://www.uzes.fr/' },
+            { label: 'alesy.fr', url: 'https://www.lio-occitanie.fr/' },
+            { label: 'lemag.uzes.fr', url: 'https://www.uzes.fr/' }
+          ],
+          actions: [
+            { label: '💶 Estimer une idée', fn: "aiQuickAction('estimer')" },
+            { label: '⛰️ Ouvrir Ma Ville', fn: "aiNav('maville')" }
+          ]
+        }
+      ],
+
+      posts: [
+        {
+                "id": 1,
+                "type": "Résilience Eau & Feu",
+                "author": "Hélène V. & Amis de l’Eure",
+                "territoryKey": "eure",
+                "theme": "Eau & Fraîcheur",
+                "competence": "Ville d’Uzès + CC Pays d’Uzès",
+                "title": "Sanctuarisation écologique de la Vallée de l’Eure : sentiers perméables, fontaines & alertes auto feu/sécheresse",
+                "summary": "Protéger la Source de l’Eure, supprimer les zones bitumées en bord d’Alzon et relier les visiteurs en temps réel aux alertes automatiques Feu de Forêt & VigiEau.",
+                "cost": "92 000 €",
+                "maintenance": "Entretien doux espaces naturels + capteurs État automatiques (0 €).",
+                "livingImpact": "🟢 Positif long terme — Préserve la source historique, la biodiversité de l’Alzon et réduit le risque incendie.",
+                "risks": "Respect strict site classé et zone Natura 2000 Gorges du Gardon.",
+                "beneficiaries": [
+                        "Habitants",
+                        "Promeneurs",
+                        "Biodiversité"
+                ],
+                "support": 196,
+                "nuance": 10,
+                "block": 2,
+                "userVote": null,
+                "threshold": 100,
+                "comments": [
+                        {
+                                "author": "Benoît C. (Guide nature · Saint-Maximin)",
+                                "text": "Indispensable pour protéger la Vallée de l’Eure de la surfréquentation et des risques de feu l’été !"
+                        }
+                ]
+        },
+        {
+                "id": 2,
+                "type": "Avis technique : Recevable",
+                "author": "Collectif Vélo Uzège",
+                "territoryKey": "charrettes",
+                "theme": "Mobilité",
+                "competence": "CC Pays d’Uzès + Département",
+                "title": "Voie verte cyclable Uzès ↔ Remoulins (Pont du Gard) & navettes électriques les jours de marché",
+                "summary": "Transformer l’ancienne emprise ferroviaire en voie verte ombragée et désengorger la Place aux Herbes les mercredis et samedis.",
+                "cost": "280 000 €",
+                "maintenance": "Co-porté CC Pays d’Uzès / Département du Gard.",
+                "livingImpact": "🟢 Positif long terme — Moins de trafic dans le Duché, mobilité douce toute l’année.",
+                "risks": "Acquisitions foncières ponctuelles et phasage par tronçons.",
+                "beneficiaries": [
+                        "Actifs",
+                        "Lycéens Charles-Gide",
+                        "Commerçants"
+                ],
+                "support": 224,
+                "nuance": 16,
+                "block": 4,
+                "userVote": "support",
+                "threshold": 100,
+                "comments": [
+                        {
+                                "author": "Marie-Laure F. (Commerçante · Place aux Herbes)",
+                                "text": "Des navettes depuis les parkings extérieurs les jours de marché soulageraient tout le centre !"
+                        }
+                ]
+        },
+        {
+                "id": 3,
+                "type": "Bac à sable (J+6/14)",
+                "author": "Association Sols Vivants Uzège",
+                "territoryKey": "stfirmin",
+                "theme": "Eau & Fraîcheur",
+                "competence": "Ville d’Uzès",
+                "title": "Jardins de pluie & arbres locaux dans les cours d’écoles (infiltration naturelle + prévention argiles RGA)",
+                "summary": "Remplacer le bitume par des sols vivants et noues d’infiltration qui régulent naturellement l’humidité des sols argileux et rafraîchissent les écoles.",
+                "cost": "118 000 €",
+                "maintenance": "Essences méditerranéennes sobres en eau (zéro arrosage après 3 ans).",
+                "livingImpact": "🟢 Positif long terme — Recommandation BRGM/CEREMA face aux sécheresses et sols argileux (96 % des bâtis à Uzès).",
+                "risks": "Distance réglementaire des plantations par rapport aux fondations (prévention RGA).",
+                "beneficiaries": [
+                        "Enfants",
+                        "Familles",
+                        "Habitat local"
+                ],
+                "support": 158,
+                "nuance": 7,
+                "block": 1,
+                "userVote": null,
+                "threshold": 100,
+                "comments": []
+        },
+        {
+                "id": 4,
+                "type": "Bac à sable (J+4/14)",
+                "author": "Atelier Citoyen Uzès",
+                "territoryKey": "nord",
+                "theme": "Solidarité & Communs",
+                "competence": "CC Pays d’Uzès",
+                "title": "Atelier partagé de réparation, broyage végétaux (OLD débroussaillement) & compost collectif",
+                "summary": "Aider les habitants (notamment seniors) à valoriser leurs coupes de débroussaillement obligatoire en broyat/paillage au lieu de les brûler.",
+                "cost": "65 000 €",
+                "maintenance": "Co-géré avec les associations locales et la CC Pays d’Uzès.",
+                "livingImpact": "🟢 Positif long terme — Zéro brûlage à l’air libre, prévention feux de forêt, paillage économisant l’eau des jardins.",
+                "risks": "Planning tournant sur les 35 communes du Pays d’Uzès.",
+                "beneficiaries": [
+                        "Seniors",
+                        "Propriétaires",
+                        "35 communes"
+                ],
+                "support": 174,
+                "nuance": 5,
+                "block": 1,
+                "userVote": null,
+                "threshold": 100,
+                "comments": []
+        }
+],
+
+      budgetProjects: [
+        {
+                "id": 101,
+                "title": "Sanctuarisation douce & îlots frais de la Vallée de l’Eure",
+                "territoryKey": "eure",
+                "domain": "Eau & Fraîcheur",
+                "competence": "Ville d’Uzès",
+                "cost": 140000,
+                "votes": 814,
+                "livingScore": "Eau +5 · Biodiversité +5",
+                "desc": "Sentiers perméables, signalétique feu/sécheresse reliée à Sentinel Uzège et fontaines sobres."
+        },
+        {
+                "id": 102,
+                "title": "Cours Oasis perméables dans les écoles d’Uzès (arbres locaux + noues)",
+                "territoryKey": "stfirmin",
+                "domain": "Eau & Fraîcheur",
+                "competence": "Ville d’Uzès",
+                "cost": 165000,
+                "votes": 742,
+                "livingScore": "Fraîcheur +5 · Sols +5",
+                "desc": "Désimperméabilisation et infiltration douce respectant les sols argileux RGA."
+        },
+        {
+                "id": 103,
+                "title": "Navette électrique & parkings relais ombragés les jours de Marché",
+                "territoryKey": "charrettes",
+                "domain": "Mobilité",
+                "competence": "Ville d’Uzès + CC Pays d’Uzès",
+                "cost": 175000,
+                "votes": 695,
+                "livingScore": "Carbone +5 · Commerce +5",
+                "desc": "Apaiser le centre du Duché les mercredis/samedis et relier les parkings extérieurs."
+        },
+        {
+                "id": 104,
+                "title": "Service broyage végétaux (OLD anti-feu) à domicile pour seniors",
+                "territoryKey": "nord",
+                "domain": "Solidarité & Communs",
+                "competence": "CC Pays d’Uzès",
+                "cost": 85000,
+                "votes": 618,
+                "livingScore": "Sécurité feu +5 · Solidaire +5",
+                "desc": "Transformer les broussailles obligatoires en paillage gratuit sans brûlage."
+        },
+        {
+                "id": 105,
+                "title": "Ombrières réversibles ABF & bancs en pierre d’Uzège (centre-ville)",
+                "territoryKey": "centre",
+                "domain": "Culture & Patrimoine",
+                "competence": "Ville d’Uzès",
+                "cost": 95000,
+                "votes": 534,
+                "livingScore": "Patrimoine +5 · Fraîcheur +4",
+                "desc": "Dispositifs réversibles validés ABF pour seniors et habitants en été."
+        }
+],
+
+      ongoingProjects: [
+        {
+                "title": "Rénovation douce & piétonnisation des abords du Duché",
+                "territoryKey": "centre",
+                "progress": 78,
+                "stage": "Chantier (fin printemps)",
+                "budget": "220 000 €"
+        },
+        {
+                "title": "Aménagement naturel & protection des berges de la Vallée de l’Eure",
+                "territoryKey": "eure",
+                "progress": 90,
+                "stage": "Phase finale",
+                "budget": "145 000 €"
+        },
+        {
+                "title": "Piste cyclable sécurisée vers le Lycée Charles-Gide & Haras",
+                "territoryKey": "amandiers",
+                "progress": 55,
+                "stage": "Travaux en cours",
+                "budget": "185 000 €"
+        }
+],
+
+      events: [
+        {
+                "id": 201,
+                "title": "Rencontre avec le Maire — « Eau, Sécheresse, Argiles RGA & Prévention Feu en Uzège »",
+                "date": "Jeudi 10 déc. · 18h30",
+                "place": "Salle Polyvalente / L’Ombrière + Direct Vidéo",
+                "territoryKey": "centre",
+                "host": "Maire d’Uzès & CC Pays d’Uzès",
+                "seatsLeft": 24,
+                "registered": false,
+                "mode": null,
+                "questions": [
+                        {
+                                "id": "q1",
+                                "text": "Comment recevoir automatiquement les arrêtés VigiEau et les fermetures de massifs feu de forêt ?",
+                                "votes": 108,
+                                "voted": true
+                        },
+                        {
+                                "id": "q2",
+                                "text": "Quelles solutions concrètes pour protéger nos maisons face aux argiles (RGA) et à la sécheresse ?",
+                                "votes": 89,
+                                "voted": false
+                        }
+                ]
+        },
+        {
+                "id": 202,
+                "title": "Atelier Citoyen — Marchés Mercredi/Samedi, Stationnement & Voie Verte",
+                "date": "Mardi 15 déc. · 18h00",
+                "place": "Mairie d’Uzès · Place du Duché",
+                "territoryKey": "charrettes",
+                "host": "Élus Mobilité & Commerces",
+                "seatsLeft": 16,
+                "registered": false,
+                "mode": null,
+                "questions": [
+                        {
+                                "id": "q3",
+                                "text": "Où en est la Voie Verte cyclable Uzès ↔ Remoulins / Pont du Gard ?",
+                                "votes": 96,
+                                "voted": false
+                        }
+                ]
+        }
+],
+
+      commitments: [
+        {
+                "date": "Oct. 2026",
+                "text": "Alertes automatiques VigiEau Sécheresse & Risque Feu Garrigue en direct",
+                "status": "Actif (Auto)",
+                "color": "denim"
+        },
+        {
+                "date": "Sept. 2026",
+                "text": "Broyage gratuit des végétaux (OLD) sur demande pour les +70 ans",
+                "status": "En cours",
+                "color": "garrigue"
+        },
+        {
+                "date": "Juin 2026",
+                "text": "Accès sans smartphone à la Mairie d’Uzès et à la Médiathèque",
+                "status": "Prêt",
+                "color": "ochre"
+        }
+]
+    };
+
+    // =========================================================================
+    // 4. MODE DÉMO GUIDÉE INTERACTIVE (6 ÉTAPES POUR PRÉSENTATION AU MAIRE)
+    // =========================================================================
+    const DEMO_STEPS = [
+      {
+        title: 'Un espace citoyen 100 % Alès & Cévennes, sans bruit',
+        desc: 'Filtrez par quartier (Centre, Rochebelle, Prés-Saint-Jean, Tamaris, 71 communes), ouvrez la vigilance Gardon/Canicule et réglez vos alertes Push sur mesure.',
+        run: () => { closeAiDrawer(); closeModal(); state.selectedQuarter = 'all'; state.onlyMyAlertsFilter = false; switchTab('feed'); }
+      },
+      {
+        title: 'Ma Ville : tout uzes.fr, Ales’Y, REAAL & cantines enfin réunis',
+        desc: 'Menus Bio/Cévennes de la semaine, Le Cratère, Mine Témoin, CH Alès-Cévennes, navette Ales’Y Bleue et prévention crues du Gardon accessibles en 1 tap avec lecture vocale.',
+        run: () => { closeAiDrawer(); state.maVilleCat = 'all'; state.maVilleSearch = ''; switchTab('maville'); }
+      },
+      {
+        title: 'Uzéa corrige ET chiffre chaque idée en 2 scénarios réalistes !',
+        desc: 'Nous avons pré-rempli une idée uzétienne et lancé l’estimateur économiste IA Uzéa : version Optimiste vs Qualité-Prix Optimal & Écologique, entretien annuel et impact budget.',
+        run: () => {
+          closeAiDrawer();
+          prefillDemoIdea(true);
+          aiFixDraftInStudio(true);
+          state.studioStep = 3;
+          runNemaStudioEstimate(true);
+          switchTab('studio');
+        }
+      },
+      {
+        title: 'Où vont vos 100 € d’impôts… et comment vous les répartiriez !',
+        desc: 'Déplacez les curseurs pour transmettre vos priorités à la Ville d’Uzès et CC Pays d’Uzès, puis testez le vote du budget participatif scellé (1 M€).',
+        run: () => { closeAiDrawer(); state.budgetSubTab = '100euros'; switchTab('budget'); }
+      },
+      {
+        title: 'Rencontrer le Maire & voter les vraies questions de proximité',
+        desc: 'Réservez en salle (Mairie Prim, Rochebelle) ou en direct vidéo, votez les questions prioritaires (Gardon, Halles, Ales’Y) et suivez les engagements.',
+        run: () => { closeAiDrawer(); switchTab('events'); }
+      },
+      {
+        title: 'Zéro exclusion : Uzéa parle, traduit & inclut les seniors sans smartphone',
+        desc: 'Uzéa répond 24h/24 avec sources officielles, lit ses réponses (🔊), traduit les vocaux (🎧) et l’onglet Accès propose Code Foyer, Allô Alès, OMR et RGPD/RGAA 4.1.',
+        run: () => { switchTab('inclusion'); openAiDrawer(); toggleVocalSimBar(true); }
+      }
+    ];
+
+    function updateDemoButton() {
+      const btn = document.getElementById('btnHeaderDemo');
+      if (!btn) return;
+      if (state.demoActive) {
+        btn.innerHTML = '<span aria-hidden="true">✕</span><span>Démo</span>';
+        btn.className = 'h-9 px-3 rounded-xl bg-[#FDE68A] text-[#1C1917] font-extrabold text-xs flex items-center gap-1 shadow-sm cursor-pointer';
+      } else {
+        btn.innerHTML = '<span aria-hidden="true">🎬</span><span>Démo</span>';
+        btn.className = 'h-9 px-3 rounded-xl bg-white text-[#78350F] font-extrabold text-xs flex items-center gap-1 shadow-sm cursor-pointer';
+      }
+    }
+
+    function toggleDemoTour() {
+      if (state.demoActive) stopDemoTour();
+      else startDemoTour();
+    }
+
+    function startDemoTour() {
+      state.demoActive = true;
+      state.demoStepIndex = 0;
+      toggleA11yDrawer(false);
+      document.getElementById('demoTourBanner').classList.remove('hidden');
+      updateDemoButton();
+      applyDemoStep();
+    }
+
+    function stopDemoTour() {
+      state.demoActive = false;
+      document.getElementById('demoTourBanner').classList.add('hidden');
+      updateDemoButton();
+      closeAiDrawer();
+      showToast('Fin de la visite guidée — explorez librement !');
+    }
+
+    function applyDemoStep() {
+      const idx = state.demoStepIndex;
+      const step = DEMO_STEPS[idx];
+      if (!step) return;
+      document.getElementById('demoStepTag').textContent = `Démo Guidée · Étape ${idx + 1}/${DEMO_STEPS.length}`;
+      document.getElementById('demoStepTitle').textContent = step.title;
+      document.getElementById('demoStepDesc').textContent = step.desc;
+      document.getElementById('btnDemoPrev').style.opacity = idx === 0 ? '0.4' : '1';
+      document.getElementById('btnDemoNext').textContent = idx === DEMO_STEPS.length - 1 ? 'Terminer ✓' : 'Étape suivante →';
+      step.run();
+      if (state.autoVoice) speakText(`${step.title}. ${step.desc}`);
+    }
+
+    function nextDemoStep() {
+      if (state.demoStepIndex >= DEMO_STEPS.length - 1) stopDemoTour();
+      else { state.demoStepIndex++; applyDemoStep(); }
+    }
+
+    function prevDemoStep() {
+      if (state.demoStepIndex > 0) { state.demoStepIndex--; applyDemoStep(); }
+    }
+
+    function speakDemoStep() {
+      const step = DEMO_STEPS[state.demoStepIndex];
+      if (step) speakText(`${step.title}. ${step.desc}`);
+    }
+
+    // =========================================================================
+    // 5. VOIX (NON-VOYANTS), DÉPLIANT ACCESSIBILITÉ & TRADUCTION VOCALE
+    // =========================================================================
+    function stripMarkdownForSpeech(txt) {
+      return String(txt || '').replace(/\*\*/g, '').replace(/\*/g, '').replace(/•/g, '. ').replace(/\n+/g, '. ');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) { showToast('Synthèse vocale non supportée sur ce navigateur.'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(stripMarkdownForSpeech(text));
+        utter.lang = 'fr-FR';
+        const voices = window.speechSynthesis.getVoices();
+        const frVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+        if (frVoice) utter.voice = frVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {}
+    }
+
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      showToast('Lecture vocale arrêtée.');
+    }
+
+    function readCurrentPageAloud() {
+      const main = document.getElementById('appScroll');
+      if (!main) return;
+      const text = (main.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      showToast('🔊 Lecture de la page en cours…');
+      speakText(text.slice(0, 1800));
+    }
+
+    function toggleA11yDrawer(forceState) {
+      const panel = document.getElementById('a11yPanel');
+      const btn = document.getElementById('btnA11yToggle');
+      const chev = document.getElementById('a11yChevron');
+      if (!panel || !btn) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      if (chev) chev.textContent = shouldOpen ? 'Fermer ▴' : 'Ouvrir ▾';
+    }
+
+    function syncA11yPanel() {
+      const btnN = document.getElementById('btnFontNormal');
+      const btnL = document.getElementById('btnFontLarge');
+      const btnXL = document.getElementById('btnFontXLarge');
+      const btnC = document.getElementById('btnContrastToggle');
+      const btnV = document.getElementById('btnPanelVoice');
+      const badge = document.getElementById('a11yActiveBadge');
+
+      if (btnN) btnN.className = `py-2 px-2 rounded-xl text-xs font-bold cursor-pointer border ${state.fontSizeLevel === 'normal' ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-white text-[#1C1917] border-[#D8CEBE]'}`;
+      if (btnL) btnL.className = `py-2 px-2 rounded-xl text-sm font-bold cursor-pointer border ${state.fontSizeLevel === 'large' ? 'bg-[#92400E] text-white border-[#92400E]' : 'bg-white text-[#1C1917] border-[#D8CEBE]'}`;
+      if (btnXL) btnXL.className = `py-2 px-2 rounded-xl text-base font-extrabold cursor-pointer border ${state.fontSizeLevel === 'xlarge' ? 'bg-[#1F5E3B] text-white border-[#1F5E3B]' : 'bg-white text-[#1C1917] border-[#D8CEBE]'}`;
+
+      if (btnC) {
+        btnC.textContent = state.highContrast ? '👁️ Contraste : ON' : '👁️ Contraste fort';
+        btnC.className = `py-2 px-2.5 rounded-xl text-xs font-bold cursor-pointer border ${state.highContrast ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-white text-[#1C1917] border-[#D8CEBE]'}`;
+      }
+      if (btnV) {
+        btnV.textContent = state.autoVoice ? '🔊 Voix : ON' : '🔇 Voix auto';
+        btnV.className = `py-2 px-2.5 rounded-xl text-xs font-bold cursor-pointer border ${state.autoVoice ? 'bg-[#1F5E3B] text-white border-[#1F5E3B]' : 'bg-white text-[#1C1917] border-[#D8CEBE]'}`;
+      }
+
+      if (badge) {
+        const activeTags = [];
+        if (state.fontSizeLevel === 'large') activeTags.push('Aa+');
+        if (state.fontSizeLevel === 'xlarge') activeTags.push('Aa++');
+        if (state.highContrast) activeTags.push('Contraste');
+        if (state.autoVoice) activeTags.push('🔊');
+        badge.textContent = activeTags.join(' · ');
+        badge.classList.toggle('hidden', activeTags.length === 0);
+      }
+    }
+
+    function toggleAutoVoice() {
+      state.autoVoice = !state.autoVoice;
+      const b2 = document.getElementById('btnAiAutoVoice');
+      if (b2) b2.textContent = state.autoVoice ? '🔊 Voix ON' : '🔇 Voix';
+      syncA11yPanel();
+      if (state.autoVoice) {
+        showToast('🔊 Lecture vocale automatique activée !');
+        speakText('Mode lecture vocale activé. Uzéa lira chaque réponse à voix haute.');
+      } else { stopSpeaking(); }
+      render();
+    }
+
+    function setHighContrast(enabled, silent) {
+      state.highContrast = Boolean(enabled);
+      const shell = document.getElementById('appShell');
+      if (shell) shell.classList.toggle('high-contrast', state.highContrast);
+      syncA11yPanel();
+      try { localStorage.setItem('uzes_high_contrast', state.highContrast ? '1' : '0'); } catch (e) {}
+      if (!silent) showToast(state.highContrast ? 'Contraste renforcé activé.' : 'Contraste standard rétabli.');
+    }
+
+    function toggleHighContrast() {
+      setHighContrast(!state.highContrast, false);
+    }
+
+    function setFontSize(level, silent) {
+      const valid = ['normal', 'large', 'xlarge'];
+      const next = valid.includes(level) ? level : 'normal';
+      state.fontSizeLevel = next;
+      state.highContrastLarge = next !== 'normal';
+
+      const shell = document.getElementById('appShell');
+      shell.classList.remove('font-large', 'font-xlarge');
+      if (next === 'large') shell.classList.add('font-large');
+      else if (next === 'xlarge') shell.classList.add('font-xlarge');
+
+      const labels = {
+        normal: 'Taille du texte : normale.',
+        large: 'Texte agrandi activé (Aa+).',
+        xlarge: 'Mode Très Grand Texte activé (Aa++).'
+      };
+      syncA11yPanel();
+      try { localStorage.setItem('uzes_font_size', next); } catch (e) {}
+      if (!silent) {
+        render();
+        showToast(labels[next]);
+      }
+    }
+
+    function cycleFontSize() {
+      const order = ['normal', 'large', 'xlarge'];
+      const next = order[(order.indexOf(state.fontSizeLevel) + 1) % order.length];
+      setFontSize(next, false);
+    }
+
+    function toggleHighContrastLarge() {
+      cycleFontSize();
+    }
+
+    function startVoiceDictation() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById('btnMic');
+      if (!SpeechRec) { toggleVocalSimBar(true); showToast('Utilisez le traducteur de vocaux (🎧) ci-dessus !'); return; }
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'fr-FR';
+        btn.textContent = '🔴';
+        showToast('🎙️ Parlez maintenant…');
+        rec.onresult = (event) => {
+          btn.textContent = '🎙️';
+          const fixed = correctFrenchText(event.results[0][0].transcript);
+          document.getElementById('aiInput').value = fixed.corrected;
+          handleAiQuery(fixed.corrected);
+        };
+        rec.onerror = () => { btn.textContent = '🎙️'; toggleVocalSimBar(true); };
+        rec.onend = () => { btn.textContent = '🎙️'; };
+        rec.start();
+      } catch (e) { toggleVocalSimBar(true); }
+    }
+
+    function toggleVocalSimBar(forceOpen) {
+      const bar = document.getElementById('vocalSimBar');
+      if (!bar) return;
+      if (forceOpen === true) bar.classList.remove('hidden');
+      else bar.classList.toggle('hidden');
+    }
+
+    function simulateVocalMessage(lang) {
+      const samples = {
+        ar: { flag: '🇲🇦 Arabe (vocal 0:09)', original: '« كيفاش نسجل ولدي في المدرسة والمطعم المدرسي في أليس؟ »', translated: 'Comment inscrire mon enfant à l’école et à la cantine scolaire à Uzès ?', query: 'ecole cantine inscription' },
+        es: { flag: '🇪🇸 Espagnol (vocal 0:08)', original: '« ¿Qué actividades culturales hay en Alès este fin de semana con niños? »', translated: 'Quelles sorties culturelles y a-t-il à Uzès ce week-end avec des enfants ?', query: 'sorties culture cratere mine temoin' },
+        en: { flag: '🇬🇧 Anglais (vocal 0:07)', original: '« How does the Ales’Y bus or free shuttle from the Gardon parking work? »', translated: 'Comment fonctionnent les bus Ales’Y et la navette gratuite du parking du Gardon ?', query: 'alesy navette bleue parking gardon bus' },
+        fr_oral: { flag: '🇫🇷 Vocal Senior (0:11)', original: '« Bonjour euh comment savoir si le Gardon monte et quelles aides existent pour protéger ma maison ? »', translated: 'Comment suivre les crues du Gardon et quelles aides existent pour protéger mon logement ?', query: 'inondation gardon vigicrues papi' }
+      };
+      const s = samples[lang];
+      if (!s) return;
+      toggleVocalSimBar();
+      state.aiMessages.push({ id: 'u' + Date.now(), role: 'user', text: `🎧 **Vocal reçu (${s.flag})**\n*Original :* ${s.original}\n🇫🇷 **Traduit :** ${s.translated}` });
+      handleAiQuery(s.query, true);
+    }
+
+    // =========================================================================
+    // 6. CORRECTEUR ORTHOGRAPHE & CERVEAU EXPERT UZÉA (INCL. ESTIMATEUR BUDGET)
+    // =========================================================================
+    function correctFrenchText(raw) {
+      let text = String(raw || '').trim();
+      if (!text) return { corrected: '', changes: [] };
+      const changes = [];
+      const rules = [
+        [/\bquil\b/gi, 'qu’il', 'quil → qu’il'], [/\bquon\b/gi, 'qu’on', 'quon → qu’on'],
+        [/\bcest\b/gi, 'c’est', 'cest → c’est'], [/\bdavoir\b/gi, 'd’avoir', 'davoir → d’avoir'],
+        [/\blombre\b/gi, 'l’ombre', 'lombre → l’ombre'], [/\bje voudrai\b/gi, 'je voudrais', 'voudrai → voudrais'],
+        [/\bj['’]?aimerai\b/gi, 'j’aimerais', 'aimerai → aimerais'], [/\b(sa|ca)\s+serai(t|s)?\b/gi, 'ce serait', 'sa serai → ce serait'],
+        [/\bpar ce qu([e’'])/gi, 'parce qu$1', 'par ce qu → parce qu'], [/\bpck\b|\bpcq\b/gi, 'parce que', 'pcq → parce que'],
+        [/(il)\s+fais\b/gi, '$1 fait', 'il fais → il fait'], [/\btro\b/gi, 'trop', 'tro → trop'],
+        [/\bcho\b/gi, 'chaud', 'cho → chaud'], [/\blete\b|\bl['’]ete\b/gi, 'l’été', 'lete → l’été'],
+        [/\bdes arbre\b/gi, 'des arbres', 'des arbre → des arbres'], [/\bdes ban(c)?\b/gi, 'des bancs', 'des ban → des bancs'],
+        [/\bdes velo\b/gi, 'des vélos', 'des velo → des vélos'], [/\bvelo\b/gi, 'vélo', 'velo → vélo'],
+        [/\bdes ecole\b/gi, 'des écoles', 'des ecole → des écoles'], [/\bles ecole\b/gi, 'les écoles', 'les ecole → les écoles'],
+        [/\becole\b/gi, 'école', 'ecole → école'], [/\bdes enfant\b/gi, 'des enfants', 'des enfant → des enfants'],
+        [/\bles enfant\b/gi, 'les enfants', 'les enfant → les enfants'], [/\bdes fontaine\b/gi, 'des fontaines', 'des fontaine → des fontaines'],
+        [/\bpres de\b|\bpret de\b/gi, 'près de', 'pres de → près de'], [/\ba cote\b/gi, 'à côté', 'a cote → à côté'],
+        [/\ba la\b/gi, 'à la', 'a la → à la'], [/\ba ales\b/gi, 'à Uzès', 'a ales → à Uzès'],
+        [/\bde la gar\b/gi, 'de la gare', 'de la gar → de la gare'], [/\braisonne\b/gi, 'raisonné', 'raisonne → raisonné'],
+        [/\bacces\b/gi, 'accès', 'acces → accès'], [/\bbeaucoups\b/gi, 'beaucoup', 'beaucoups → beaucoup'],
+        [/\bvraiement\b/gi, 'vraiment', 'vraiement → vraiment'], [/\benvironement\b/gi, 'environnement', 'environement → environnement'],
+        [/\becologie\b/gi, 'écologie', 'ecologie → écologie'], [/\bsecurite\b/gi, 'sécurité', 'securite → sécurité'],
+        [/\bquartie\b/gi, 'quartier', 'quartie → quartier'], [/\bbuget\b/gi, 'budget', 'buget → budget'],
+        [/\bproget\b/gi, 'projet', 'proget → projet'], [/\bprobleme\b/gi, 'problème', 'probleme → problème'],
+        [/\bidee\b/gi, 'idée', 'idee → idée'], [/\bpieton\b/gi, 'piéton', 'pieton → piéton'],
+        [/\bamenagement\b/gi, 'aménagement', 'amenagement → aménagement'], [/\bvegetalisation\b/gi, 'végétalisation', 'vegetalisation → végétalisation'],
+        [/\bombriere\b/gi, 'ombrière', 'ombriere → ombrière'], [/\bales\b/gi, 'Alès', 'ales → Alès'],
+        [/\bcevennes\b/gi, 'Cévennes', 'cevennes → Cévennes'], [/\bgardon\b/gi, 'Gardon', 'gardon → Gardon'],
+        [/\brochebelle\b/gi, 'Rochebelle', 'rochebelle → Rochebelle'], [/\balesy\b/gi, 'Ales’Y', 'alesy → Ales’Y'],
+        [/\s{2,}/g, ' ', null]
+      ];
+      let out = text;
+      rules.forEach(([regex, replacement, label]) => {
+        if (regex.test(out)) {
+          const next = out.replace(regex, replacement);
+          if (next !== out) { out = next; if (label && !changes.includes(label)) changes.push(label); }
+        }
+      });
+      const firstCap = out.charAt(0).toUpperCase() + out.slice(1);
+      if (firstCap !== out) { out = firstCap; changes.push('Majuscule initiale'); }
+      if (!/[.!?]$/.test(out)) { out += '.'; changes.push('Ponctuation finale'); }
+      return { corrected: out, changes };
+    }
+
+    function openAiDrawer() {
+      document.getElementById('aiOverlay').classList.remove('hidden');
+      renderAiMessages();
+      setTimeout(() => document.getElementById('aiInput').focus(), 100);
+    }
+    function closeAiDrawer() { document.getElementById('aiOverlay').classList.add('hidden'); }
+    document.getElementById('aiOverlay').addEventListener('click', (e) => { if (e.target.id === 'aiOverlay') closeAiDrawer(); });
+
+    function aiNav(tab, sub) {
+      closeAiDrawer();
+      if (tab === 'maville' && sub) state.maVilleCat = sub;
+      if (tab === 'budget' && sub) state.budgetSubTab = sub;
+      switchTab(tab);
+    }
+
+    function aiCopyToStudio(correctedText) {
+      state.draft.constat = correctedText;
+      if (!state.draft.title) state.draft.title = correctedText.length > 58 ? correctedText.slice(0, 58).replace(/\s+\S*$/, '') + '…' : correctedText.replace(/\.$/, '');
+      state.studioStep = 1;
+      closeAiDrawer();
+      switchTab('studio');
+      showToast('Texte transféré dans le Studio d’Idées !');
+    }
+
+    function aiApplyEstimateToStudio(titleText) {
+      state.draft.title = titleText;
+      state.draft.constat = titleText;
+      runNemaStudioEstimate(true);
+      state.studioStep = 3;
+      closeAiDrawer();
+      switchTab('studio');
+      showToast('Estimation budgétaire appliquée dans le Studio !');
+    }
+
+    function aiQuickAction(type) {
+      if (type === 'corriger') {
+        document.getElementById('aiInput').value = 'Corrige : je voudrai des arbre et des ban pres du gardon par ce quil fais tro cho lete a ales';
+        document.getElementById('aiInput').focus();
+        showToast('Exemple prêt : cliquez sur OK !');
+      } else if (type === 'estimer') {
+        handleAiQuery('Estime le budget et la faisabilité : installer une fontaine d’eau potable, 5 arbres et des bancs ombragés sur les quais du Gardon à Uzès');
+      } else if (type === 'sorties') handleAiQuery('Quelles sorties, spectacles au Cratère ou visites faire à Uzès ?');
+      else if (type === 'constitution') handleAiQuery('Comment fonctionne la Constitution française et quels sont mes droits et devoirs citoyens ?');
+      else if (type === 'ecoles') handleAiQuery('Où trouver les infos sur les écoles, cantines et associations à Uzès ?');
+    }
+
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      input.value = '';
+      handleAiQuery(txt, false);
+    }
+
+    function findDirectoryMatches(low) {
+      const catHints = [
+        { cat: 'sorties', words: ['sortie', 'sorties', 'culture', 'cratère', 'cratere', 'théâtre', 'mine témoin', 'mine temoin', 'rochebelle', 'musée', 'pab', 'médiathèque', 'daudet', 'halles', 'week-end', 'visite'] },
+        { cat: 'sport', words: ['sport', 'piscine', 'nager', 'toboggan', 'natation', 'colombier', 'ermitage', 'pôle mécanique', 'pole mecanique', 'randonnée', 'cévennes', 'trail', 'oac'] },
+        { cat: 'assos', words: ['asso', 'association', 'associations', 'picholines', 'senior', 'maison de quartier', 'cazot', 'bénévole', 'salle'] },
+        { cat: 'ecoles', words: ['école', 'ecole', 'écoles', 'cantine', 'scolaire', 'passeport', 'carte d’identité', 'mairie prim', 'ccas', 'démarche', 'hôpital', 'hopital', 'chac', 'imt'] },
+        { cat: 'agglo', words: ['alesy', 'ales’y', 'navette', 'bus', 'vélo', 'déchet', 'déchèterie', 'compost', 'eau', 'reaal', 'inondation', 'gardon', 'vigicrues', 'papi', 'cévenol'] },
+        { cat: 'jeparticipe', words: ['mag', 'lemag', 'enquête', 'concertation', 'plui', 'conseil de quartier'] }
+      ];
+      let matchedCat = null;
+      for (const h of catHints) { if (h.words.some(w => low.includes(w))) { matchedCat = h.cat; break; } }
+      return matchedCat ? { cat: matchedCat, items: CITY_DIRECTORY.filter(item => item.cat === matchedCat) } : { cat: null, items: [] };
+    }
+
+    function handleAiQuery(userText, skipUserBubble) {
+      if (!skipUserBubble) state.aiMessages.push({ id: 'u' + Date.now(), role: 'user', text: userText });
+      const low = userText.toLowerCase();
+      let reply = { id: 'a' + Date.now(), role: 'ai', text: '', sources: [], actions: [] };
+
+      // 1. Demande d'estimation budgétaire & faisabilité
+      const wantsEstimate = low.includes('estime') || low.includes('estimation') || low.includes('combien coûte') || low.includes('combien coute') || low.includes('faisabilit') || low.includes('barème') || low.includes('bareme');
+      const explicitFix = /^(corrige|corriges|corriger|orthographe|reformule)\s*:?\s*/i.test(userText);
+      const stripped = userText.replace(/^(corrige|corriges|corriger|orthographe|reformule)\s*:?\s*/i, '').trim();
+      const check = correctFrenchText(stripped || userText);
+
+      if (wantsEstimate) {
+        const cleanIdea = userText.replace(/.*?(estime[rz]?|faisabilité|combien coûte|combien coute)[^:]*:?\s*/i, '').trim() || userText;
+        const est = estimateBudgetAndFeasibility(cleanIdea, cleanIdea, '', low.includes('centre') || low.includes('halles') || low.includes('gardon') ? 'centre' : 'all');
+        const lines = est.breakdown.map(b => `• ${b.label} : **${formatEuro(b.cost)}**`).join('\n');
+        const checksTxt = est.checks.map(c => `• ${c}`).join('\n');
+        const safeIdea = cleanIdea.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        reply.text = `**Estimation indicative Uzéa (Barème municipal)**\n\n💶 **Fourchette estimée :** ${est.rangeLabel} (soit ~${formatEuro(est.estimatedTotal)})\n✅ **Faisabilité indicative :** ${est.feasibility.level}\n🏛️ **Compétence probable :** ${est.competence}\n\n**Détail indicatif :**\n${lines}\n\n**Points de vigilance à vérifier :**\n${checksTxt}\n\n*À titre indicatif : le chiffrage et la recevabilité définitifs reviennent aux services techniques.*`;
+        reply.actions = [{ label: '➕ Appliquer dans le Studio d’Idées', fn: `aiApplyEstimateToStudio('${safeIdea}')` }];
+      } else if (explicitFix || (check.changes.length >= 2 && !low.includes('?'))) {
+        const safeArg = check.corrected.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        reply.text = `Voici votre texte corrigé :\n\n« **${check.corrected}** »\n\nCorrections : ${check.changes.length ? check.changes.join(' · ') : 'Aucune faute !'}`;
+        reply.actions = [{ label: '✨ Copier dans le Studio d’Idées', fn: `aiCopyToStudio('${safeArg}')` }];
+      } else {
+        const kbHit = CIVIC_KB.find(entry => entry.keywords.some(k => low.includes(k)));
+        const dirHit = findDirectoryMatches(low);
+        if (kbHit && (!dirHit.cat || low.includes('constitution') || low.includes('droit') || low.includes('devoir') || low.includes('qui fait quoi') || low.includes('politique') || low.includes('ric'))) {
+          reply.text = `**${kbHit.title}**\n\n${kbHit.answer}`;
+          reply.sources = kbHit.sources;
+          reply.actions = [{ label: '🏛️ Explorer Ma Ville', fn: "aiNav('maville')" }];
+        } else if (dirHit.cat) {
+          const catObj = CITY_CATEGORIES.find(c => c.key === dirHit.cat);
+          reply.text = `Informations trouvées dans **Ma Ville (${catObj.label})** :\n\n` + dirHit.items.slice(0, 3).map(i => `• **${i.title}** — ${i.desc}`).join('\n');
+          reply.sources = dirHit.items.slice(0, 2).map(i => ({ label: i.sourceLabel, url: i.url }));
+          reply.actions = [{ label: `${catObj.icon} Ouvrir « ${catObj.label} »`, fn: `aiNav('maville', '${dirHit.cat}')` }];
+        } else if (low.includes('100') || low.includes('impôt') || low.includes('impot') || low.includes('budget')) {
+          reply.text = `Dans l’onglet **Budget**, vous pouvez voter votre panier de **600 000 €** et utiliser le simulateur **« Comment j’aimerais répartir mes 100 € d’impôts »** pour transmettre vos priorités à la Ville.`;
+          reply.actions = [{ label: '💶 Répartir mes 100 € d’impôts', fn: "aiNav('budget', '100euros')" }];
+        } else if (low.includes('démo') || low.includes('demo')) {
+          reply.text = `Vous pouvez lancer la **Démo Guidée en 6 étapes** pour faire découvrir toutes les fonctions en 1 minute !`;
+          reply.actions = [{ label: '🎬 Lancer la Démo Guidée', fn: 'closeAiDrawer(); startDemoTour();' }];
+        } else {
+          reply.text = `Je peux **estimer le budget & la faisabilité** d’une idée, vous guider dans **Ma Ville**, répondre sur la **Constitution / droits citoyens** avec sources fiables ou **corriger vos fautes**. Essayez :`;
+          reply.actions = [
+            { label: '💶 Estimer une idée', fn: "aiQuickAction('estimer')" },
+            { label: '🎭 Sorties & Sport', fn: "aiQuickAction('sorties')" },
+            { label: '⚖️ Constitution & Droits', fn: "aiQuickAction('constitution')" }
+          ];
+        }
+      }
+
+      state.aiMessages.push(reply);
+      renderAiMessages();
+      if (state.autoVoice) speakText(reply.text);
+    }
+
+    function speakAiMessageById(id) { const m = state.aiMessages.find(x => x.id === id); if (m) speakText(m.text); }
+
+    function renderAiMessages() {
+      const box = document.getElementById('aiMessages');
+      if (!box) return;
+      box.innerHTML = state.aiMessages.map(m => {
+        const formatted = escapeHtml(m.text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
+        if (m.role === 'user') return `<div class="flex justify-end"><div class="max-w-[88%] bg-[#1C1917] text-white px-3 py-2 rounded-2xl rounded-br-sm leading-relaxed">${formatted}</div></div>`;
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[94%] bg-white border border-[#E4DCCE] text-[#1C1917] px-3 py-2.5 rounded-2xl rounded-bl-sm space-y-2 shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-[#F2ECE2] pb-1">
+                <span class="text-[10px] font-bold uppercase text-[#1E3A5F]">✨ Uzéa IA</span>
+                <button onclick="speakAiMessageById('${m.id}')" class="px-2 py-0.5 rounded-md bg-[#FAF7F0] text-[10px] font-bold cursor-pointer">🔊 Écouter</button>
+              </div>
+              <div class="leading-relaxed">${formatted}</div>
+              ${m.sources && m.sources.length ? `<div class="pt-1 border-t border-[#F2ECE2] flex flex-wrap items-center gap-1 text-[10px]"><span class="font-bold text-[#57534E]">Sources :</span>${m.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-full bg-[#EEF7F1] text-[#1F5E3B] font-semibold hover:underline">${s.label} ↗</a>`).join('')}</div>` : ''}
+              ${m.actions && m.actions.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${m.actions.map(a => `<button onclick="${a.fn}" class="px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DCE9F7] text-[#1E3A5F] text-[11px] font-bold cursor-pointer">${a.label}</button>`).join('')}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function aiFixDraftInStudio(silent) {
+      const d = state.draft;
+      const tRes = correctFrenchText(d.title);
+      const cRes = correctFrenchText(d.constat);
+      const mRes = correctFrenchText(d.maintenance);
+      const rRes = correctFrenchText(d.risksAndMitigation);
+      let totalChanges = [];
+      if (d.title.trim()) { d.title = tRes.corrected.replace(/\.$/, ''); totalChanges = totalChanges.concat(tRes.changes); }
+      if (d.constat.trim()) { d.constat = cRes.corrected; totalChanges = totalChanges.concat(cRes.changes); }
+      if (d.maintenance.trim()) { d.maintenance = mRes.corrected; totalChanges = totalChanges.concat(mRes.changes); }
+      if (d.risksAndMitigation.trim()) { d.risksAndMitigation = rRes.corrected; totalChanges = totalChanges.concat(rRes.changes); }
+      const uniqueChanges = [...new Set(totalChanges)];
+      state.lastAiCheckMsg = uniqueChanges.length ? `✨ Uzéa a corrigé ${uniqueChanges.length} point(s) : ${uniqueChanges.slice(0, 4).join(', ')}…` : '✨ Orthographe impeccable !';
+      if (!silent) { render(); showToast('Correction orthographique IA appliquée !'); }
+    }
+
+    function runNemaStudioEstimate(silent) {
+      const d = state.draft;
+      const est = estimateBudgetAndFeasibility(d.title, d.constat, d.theme, d.territory);
+      state.studioEstimate = est;
+      d.costTier = est.tier;
+      d.costLabel = est.tierLabel;
+      d.competence = est.competence;
+      if (!silent) { render(); showToast(`✨ Uzéa estime ce projet entre ${est.rangeLabel}`); }
+    }
+
+    // =========================================================================
+    // 7. ONGLET « MA VILLE »
+    // =========================================================================
+    function renderMaVille() {
+      const q = state.maVilleSearch.trim().toLowerCase();
+      const filtered = CITY_DIRECTORY.filter(item => (state.maVilleCat === 'all' || item.cat === state.maVilleCat) && (!q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.badge.toLowerCase().includes(q)));
+      return `
+        <section class="space-y-3.5 animate-fade">
+          <div class="rounded-2xl p-4 text-white shadow-sm space-y-2.5" style="background: linear-gradient(135deg, #92400E 0%, #1E3A5F 100%);">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-roman text-[16px] font-bold">Ma Ville &amp; Agglo</h2>
+              <button onclick="openAiDrawer()" class="px-2.5 py-1.5 rounded-xl bg-white text-[#1E3A5F] text-[11px] font-extrabold shrink-0 cursor-pointer">✨ Guide Uzéa</button>
+            </div>
+            <input id="maVilleSearchInput" type="search" value="${escapeHtml(state.maVilleSearch)}" oninput="setMaVilleSearch(this.value)" placeholder="Rechercher : Vallée de l’Eure, VigiEau, Duché, liO 126, cantine..." class="w-full bg-white text-[#1C1917] rounded-xl px-3.5 py-2.5 text-xs outline-none" />
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-0.5">
+            ${CITY_CATEGORIES.map(c => `<button onclick="setMaVilleCat('${c.key}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap cursor-pointer border ${state.maVilleCat === c.key ? 'bg-[#92400E] text-white border-[#92400E]' : 'bg-white text-[#1C1917] border-[#E4DCCE]'}">${c.icon} ${c.label}</button>`).join('')}
+          </div>
+          <div class="space-y-3">
+            ${filtered.map(item => {
+              const qtr = getQuarter(item.territoryKey);
+              const safeTitle = item.title.replace(/'/g, "\\'");
+              return `<article class="card-nimes p-4 space-y-2.5"><div class="flex items-center justify-between gap-2"><span style="background:${qtr.bg};color:${qtr.color}" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold">📍 ${qtr.short}</span><button onclick="speakText('${safeTitle}. ${item.desc.replace(/'/g, "\\'")}')" title="Écouter" class="text-xs px-2 py-1 rounded-lg bg-[#FAF7F0] cursor-pointer">🔊</button></div><h3 class="font-roman text-[15px] font-bold leading-snug">${item.title}</h3><p class="text-xs text-[#57534E] leading-relaxed">${item.desc}</p><p class="text-[11px] text-[#1E3A5F] font-medium">ℹ️ ${item.practical}</p><div class="flex justify-between items-center pt-2 border-t border-[#F2ECE2] text-[11px]"><a href="${item.url}" target="_blank" rel="noopener" class="font-bold text-[#1F5E3B] hover:underline">${item.sourceLabel} ↗</a><button onclick="askNemaAboutItem('${safeTitle}')" class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#1E3A5F] font-bold cursor-pointer">✨ Demander à Uzéa</button></div></article>`;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+    function setMaVilleCat(c) { state.maVilleCat = c; render(); }
+    function setMaVilleSearch(v) { state.maVilleSearch = v; render(); const inp = document.getElementById('maVilleSearchInput'); if (inp) { inp.focus(); inp.setSelectionRange(v.length, v.length); } }
+    function askNemaAboutItem(topic) { openAiDrawer(); handleAiQuery(`Donne-moi les détails et démarches sur : ${topic}`); }
+
+    // =========================================================================
+    // 8. BUDGET PARTICIPATIF + SIMULATEUR « COMMENT RÉPARTIR MES 100 € D'IMPÔTS »
+    // =========================================================================
+    function getUserTaxTotal() {
+      return Object.values(state.userTax100).reduce((s, v) => s + Number(v), 0);
+    }
+
+    function updateTaxSlider(key, val) {
+      state.userTax100[key] = Number(val);
+      state.userTaxSubmitted = false;
+      render();
+    }
+
+    function autoBalanceTax100() {
+      const total = getUserTaxTotal();
+      if (total === 0) {
+        ACTUAL_TAX_100.forEach(i => state.userTax100[i.key] = i.actual);
+      } else {
+        let running = 0;
+        const keys = ACTUAL_TAX_100.map(i => i.key);
+        keys.forEach((k, idx) => {
+          if (idx === keys.length - 1) {
+            state.userTax100[k] = Math.max(0, 100 - running);
+          } else {
+            const v = Math.round((state.userTax100[k] / total) * 100);
+            state.userTax100[k] = v;
+            running += v;
+          }
+        });
+      }
+      render();
+      showToast('Répartition ajustée exactement à 100 € !');
+    }
+
+    function resetTax100ToActual() {
+      ACTUAL_TAX_100.forEach(i => state.userTax100[i.key] = i.actual);
+      state.userTaxSubmitted = false;
+      render();
+      showToast('Curseurs remis sur la répartition municipale actuelle.');
+    }
+
+    function submitTax100Preference() {
+      if (getUserTaxTotal() !== 100) {
+        showToast('Le total doit être égal à 100 € (cliquez sur « Ajuster à 100 € »).');
+        return;
+      }
+      state.userTaxSubmitted = true;
+      render();
+      showToast('Priorité fiscale enregistrée ! Comparaison citoyenne affichée.');
+    }
+
+    function getUsedBudget() { return state.selectedBudgetIds.reduce((s,id) => { const p = state.budgetProjects.find(x=>x.id===id); return s + (p?p.cost:0); }, 0); }
+
+    function renderBudget() {
+      const used = getUsedBudget(); const rem = state.budgetCap - used; const pct = Math.min(100, Math.round((used/state.budgetCap)*100));
+      let content = '';
+      if (state.budgetSubTab === 'vote') {
+        content = `
+          <div class="card-nimes p-3.5 space-y-2.5 bg-white sticky top-0 z-10 shadow-sm">
+            <div class="flex justify-between text-xs"><span class="font-bold">Panier budgétaire</span><span class="font-extrabold tabular-nums text-[#92400E]">${formatEuro(used)} / ${formatEuro(state.budgetCap)}</span></div>
+            <div class="w-full h-2.5 bg-[#ECE5D8] rounded-full overflow-hidden"><div style="width:${pct}%" class="h-full bg-[#92400E]"></div></div>
+            <div class="flex justify-between text-[11px] text-[#57534E]"><span>Reste : <strong class="text-[#1F5E3B]">${formatEuro(rem)}</strong></span><span>${state.selectedBudgetIds.length} projet(s)</span></div>
+            ${state.budgetSubmitted ? `<div class="bg-[#EEF7F1] border border-[#B8DBC4] text-[#1F5E3B] rounded-xl p-2 text-xs flex justify-between"><span><strong>✓ Scellé</strong> · <code>${state.budgetReceipt}</code></span><button onclick="resetBudgetVote()" class="underline font-bold cursor-pointer">Modifier</button></div>` : `<button onclick="submitBudgetVote()" ${state.selectedBudgetIds.length?'':'disabled'} class="w-full py-2 rounded-xl text-xs font-bold cursor-pointer ${state.selectedBudgetIds.length?'bg-[#92400E] text-white':'bg-[#D6CFC3] text-[#78716C]'}">Valider mes choix (${state.selectedBudgetIds.length})</button>`}
+          </div>
+          <div class="space-y-2.5">${state.budgetProjects.map(p => {
+            const q = getQuarter(p.territoryKey); const sel = state.selectedBudgetIds.includes(p.id); const no = !sel && (used+p.cost>state.budgetCap);
+            return `<div class="card-nimes p-3.5 space-y-2 ${sel?'ring-2 ring-[#92400E]':''} ${no?'opacity-65':''}"><div class="flex justify-between gap-2"><div><div class="flex flex-wrap gap-1 text-[10px] font-bold"><span style="background:${q.bg};color:${q.color}" class="px-2 py-0.5 rounded-full">📍 ${q.short}</span><span class="px-2 py-0.5 rounded-full bg-[#EEF7F1] text-[#1F5E3B]">${p.livingScore}</span></div><h3 class="font-roman text-sm font-bold mt-1">${p.title}</h3></div><span class="text-xs font-extrabold tabular-nums bg-[#FAF7F0] px-2 py-1 rounded-lg border border-[#E4DCCE] shrink-0">${formatEuro(p.cost)}</span></div><p class="text-xs text-[#57534E]">${p.desc}</p><div class="flex justify-between items-center pt-1 border-t border-[#F2ECE2]"><span class="text-[11px] text-[#57534E]"><strong>${p.votes}</strong> voix</span><button onclick="toggleBudgetProject(${p.id})" ${no?'disabled':''} class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${sel?'bg-[#1C1917] text-white':no?'bg-[#ECE5D8] text-[#78716C]':'bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]'}">${sel?'✓ Choisi':no?'Plafond':'+ Ajouter'}</button></div></div>`;
+          }).join('')}</div>
+        `;
+      } else if (state.budgetSubTab === '100euros') {
+        const userTotal = getUserTaxTotal();
+        const totalColor = userTotal === 100 ? 'text-[#1F5E3B] bg-[#EEF7F1] border-[#B8DBC4]' : userTotal > 100 ? 'text-[#92400E] bg-[#FFFBEB] border-[#FDE68A]' : 'text-[#9A6512] bg-[#FFFBEB] border-[#FDE68A]';
+
+        content = `
+          <!-- BLOC 1 : COMMENT J'AIMERAIS RÉPARTIR MES 100 € D'IMPÔTS -->
+          <div class="card-nimes p-3.5 space-y-3 animate-fade">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-[#92400E]">Consultation Citoyenne</span>
+                <h3 class="font-roman text-[15px] font-bold text-[#1C1917]">Comment j’aimerais répartir mes 100 € d’impôts</h3>
+                <p class="text-[11px] text-[#57534E] mt-0.5">Ajustez chaque poste pour indiquer vos priorités à la Ville d’Uzès et à CC Pays d’Uzès.</p>
+              </div>
+              <span class="px-2 py-1 rounded-lg border text-xs font-extrabold tabular-nums shrink-0 ${totalColor}">${userTotal} / 100 €</span>
+            </div>
+
+            <div class="space-y-3">
+              ${ACTUAL_TAX_100.map(item => {
+                const uVal = state.userTax100[item.key];
+                const delta = uVal - item.actual;
+                const deltaBadge = delta === 0
+                  ? '<span class="text-[10px] text-[#78716C]">(= actuel)</span>'
+                  : delta > 0
+                    ? `<span class="text-[10px] font-bold text-[#1F5E3B]">(+${delta} € vs actuel)</span>`
+                    : `<span class="text-[10px] font-bold text-[#92400E]">(${delta} € vs actuel)</span>`;
+                return `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-[#1C1917]">${item.label}</span>
+                      <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+                        ${deltaBadge}
+                        <strong style="color:${item.color}">${uVal} €</strong>
+                      </div>
+                    </div>
+                    <input type="range" min="0" max="50" value="${uVal}" oninput="updateTaxSlider('${item.key}', this.value)" style="accent-color:${item.color}" class="w-full cursor-pointer" />
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${userTotal !== 100 ? `<button onclick="autoBalanceTax100()" class="flex-1 py-2 px-2.5 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold cursor-pointer">⚖️ Ajuster à 100 €</button>` : ''}
+              <button onclick="resetTax100ToActual()" class="py-2 px-2.5 rounded-xl bg-[#FAF7F0] border border-[#DFD6C7] text-[#1C1917] text-xs font-semibold cursor-pointer">↺ Actuel</button>
+              <button onclick="submitTax100Preference()" ${userTotal !== 100 ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl text-xs font-bold cursor-pointer ${userTotal === 100 ? 'bg-[#92400E] hover:bg-[#78350F] text-white' : 'bg-[#D6CFC3] text-[#78716C] cursor-not-allowed'}">
+                ${state.userTaxSubmitted ? '✓ Priorité envoyée' : 'Envoyer mon souhait'}
+              </button>
+            </div>
+
+            ${state.userTaxSubmitted ? `
+              <div class="bg-[#EEF7F1] border border-[#B8DBC4] rounded-xl p-3 space-y-2 text-xs animate-fade">
+                <div class="font-bold text-[#1F5E3B]">✓ Merci ! Comparatif (Actuel vs Vous vs 2 180 Uzétiens) :</div>
+                ${ACTUAL_TAX_100.map(item => `
+                  <div class="flex items-center justify-between text-[11px] border-b border-[#D6ECDD] last:border-0 pb-1">
+                    <span class="truncate pr-2">${item.label.split(',')[0]}</span>
+                    <span class="tabular-nums shrink-0">Actuel ${item.actual}€ · <strong>Vous ${state.userTax100[item.key]}€</strong> · Moy. ${item.avgCitizen}€</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- BLOC 2 : OÙ VONT ACTUELLEMENT LES 100 € D'IMPÔTS LOCAUX -->
+          <div class="card-nimes p-3.5 space-y-2.5">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-[#1E3A5F]">Transparence fiscale · Réel</span>
+              <h3 class="font-roman text-sm font-bold text-[#1C1917]">Où vont actuellement 100 € d’impôts locaux ?</h3>
+            </div>
+            <div class="space-y-2">
+              ${ACTUAL_TAX_100.map(i => `
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs"><span>${i.label}</span><strong class="tabular-nums">${i.actual} €</strong></div>
+                  <div class="w-full h-2 bg-[#ECE5D8] rounded-full overflow-hidden"><div style="width:${i.actual * 3.4}%; background:${i.color}" class="h-full rounded-full"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        content = `<div class="space-y-2.5">${state.ongoingProjects.map(op=>{const q=getQuarter(op.territoryKey);return `<div class="card-nimes p-3.5 space-y-2"><span style="background:${q.bg};color:${q.color}" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold">📍 ${q.short}</span><div class="flex justify-between gap-2"><h3 class="font-roman text-sm font-bold">${op.title}</h3><span class="text-xs font-bold text-[#1F5E3B]">${op.progress}%</span></div><div class="w-full h-2 bg-[#ECE5D8] rounded-full overflow-hidden"><div style="width:${op.progress}%" class="h-full bg-[#1F5E3B]"></div></div><div class="flex justify-between text-[11px] text-[#57534E]"><span>${op.stage}</span><span>${op.budget}</span></div></div>`;}).join('')}</div>`;
+      }
+      return `<div class="flex gap-1.5 bg-white p-1 rounded-xl border border-[#E4DCCE]"><button onclick="setBudgetSubTab('vote')" class="flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${state.budgetSubTab==='vote'?'bg-[#1C1917] text-white':'text-[#57534E]'}">Voter (600 000 €)</button><button onclick="setBudgetSubTab('100euros')" class="flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${state.budgetSubTab==='100euros'?'bg-[#1C1917] text-white':'text-[#57534E]'}">Mes 100 €</button><button onclick="setBudgetSubTab('suivi')" class="flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${state.budgetSubTab==='suivi'?'bg-[#1C1917] text-white':'text-[#57534E]'}">Chantiers</button></div>${content}`;
+    }
+
+    function setBudgetSubTab(t) { state.budgetSubTab = t; render(); }
+    function toggleBudgetProject(id) {
+      if (state.budgetSubmitted) return;
+      const i = state.selectedBudgetIds.indexOf(id);
+      if (i>=0) state.selectedBudgetIds.splice(i,1);
+      else { const p = state.budgetProjects.find(x=>x.id===id); if (getUsedBudget()+p.cost>state.budgetCap) return; state.selectedBudgetIds.push(id); }
+      updateBudgetBadge(); render();
+    }
+    function submitBudgetVote() { state.selectedBudgetIds.forEach(id=>{const p=state.budgetProjects.find(x=>x.id===id);if(p)p.votes++;}); state.budgetSubmitted=true; state.budgetReceipt='UZE-'+Math.random().toString(36).substring(2,7).toUpperCase(); render(); showToast('Vote scellé !'); }
+    function resetBudgetVote() { state.budgetSubmitted=false; render(); }
+
+    // =========================================================================
+    // 9. STUDIO D'IDÉES (AVEC ESTIMATEUR BUDGET & FAISABILITÉ UZÉA EN ÉTAPE 3)
+    // =========================================================================
+    function computeMaturityScore() {
+      const d = state.draft; let s = 0;
+      if (d.title.trim().length >= 8) s += 20;
+      if (d.constat.trim().length >= 20) s += 20;
+      if (d.beneficiaries.length >= 1 && d.publicAccess) s += 20;
+      if (d.costTier) s += 15;
+      if (d.maintenance.trim().length >= 10) s += 12;
+      if (d.risksAndMitigation.trim().length >= 10) s += 13;
+      return Math.min(100, s);
+    }
+
+    function renderStudio() {
+      const d = state.draft; const step = state.studioStep; const score = computeMaturityScore();
+      const stepsLabels = ['1. Constat', '2. Intérêt', '3. Budget & IA', '4. Impact', '5. Publier'];
+      let stepBody = '';
+      if (step === 1) {
+        stepBody = `
+          <div class="space-y-3">
+            <div><label class="block text-xs font-bold mb-1">Titre clair de votre idée *</label><input type="text" value="${escapeHtml(d.title)}" oninput="updateDraft('title', this.value)" placeholder="Ex : Micro-forêt, fontaine et bancs frais près de la gare" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs outline-none" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-xs font-bold mb-1">Quartier</label><select onchange="updateDraft('territory', this.value)" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-2 py-2 text-xs">${QUARTERS.map(q => `<option value="${q.key}" ${d.territory===q.key?'selected':''}>${q.short}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-bold mb-1">Domaine</label><select onchange="updateDraftTheme(this.value)" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-2 py-2 text-xs"><option ${d.theme==='Eau & Fraîcheur'?'selected':''}>Eau &amp; Fraîcheur</option><option ${d.theme==='Mobilité'?'selected':''}>Mobilité</option><option ${d.theme==='Solidarité & Communs'?'selected':''}>Solidarité &amp; Communs</option><option ${d.theme==='Culture & Patrimoine'?'selected':''}>Culture &amp; Patrimoine</option></select></div>
+            </div>
+            <div><label class="block text-xs font-bold mb-1">Constat terrain *</label><textarea rows="3" oninput="updateDraft('constat', this.value)" placeholder="Écrivez librement, Uzéa corrigera vos fautes en 1 clic..." class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs outline-none">${escapeHtml(d.constat)}</textarea></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="aiFixDraftInStudio(false)" class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A5F] text-[11px] font-bold cursor-pointer">✨ Corriger orthographe (Uzéa)</button>
+              <button type="button" onclick="prefillDemoIdea(false)" class="text-[11px] font-semibold text-[#92400E] hover:underline cursor-pointer">Charger un exemple</button>
+            </div>
+            ${state.lastAiCheckMsg ? `<div class="text-[11px] bg-[#EEF7F1] border border-[#B8DBC4] text-[#1F5E3B] px-2.5 py-1.5 rounded-lg">${state.lastAiCheckMsg}</div>` : ''}
+          </div>
+        `;
+      } else if (step === 2) {
+        const allB = ['Familles & Enfants', 'Seniors & PMR', 'Jeunes & Étudiants', 'Commerçants', 'Vivant & Biodiversité'];
+        stepBody = `
+          <div class="space-y-3">
+            <div class="bg-[#FDF8EC] border border-[#FDE68A] rounded-xl p-2.5 text-xs text-[#7A510E]"><strong>Intérêt général obligatoire :</strong> le projet doit être ouvert à tous.</div>
+            <div class="flex flex-wrap gap-1.5">${allB.map(b => { const a = d.beneficiaries.includes(b); return `<button type="button" onclick="toggleBeneficiary('${b}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${a?'bg-[#1F5E3B] text-white border-[#1F5E3B]':'bg-white text-[#57534E] border-[#DFD6C7]'}">${a?'✓ ':'+ '}${b}</button>`; }).join('')}</div>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-[#FAF8F4] border border-[#E4DCCE] cursor-pointer"><input type="checkbox" ${d.publicAccess?'checked':''} onchange="updateDraft('publicAccess', this.checked)" class="mt-0.5 accent-[#92400E]" /><span class="text-xs"><strong>Accès libre et public confirmé</strong> (aucun intérêt privé exclusif).</span></label>
+          </div>
+        `;
+      } else if (step === 3) {
+        const tiers = [
+          { val: '15000', label: 'Petit aménagement / Fontaine / Bancs (~15 000 €)' },
+          { val: '45000', label: 'Micro-forêt / Végétalisation (~45 000 €)' },
+          { val: '120000', label: 'Ombrières / Aire de jeux inclusive (~120 000 €)' },
+          { val: '280000', label: 'Aménagement cyclable / Lieu partagé (~280 000 €)' },
+          { val: '1000000', label: 'Grand équipement / Travaux lourds (> 500 000 € · Co-financement)' }
+        ];
+        const est = state.studioEstimate;
+        const selScen = (est && est.selectedScenario) || 'optimal';
+        stepBody = `
+          <div class="space-y-2.5">
+            <!-- BOUTON ESTIMATEUR ÉCONOMISTE IA UZÉA -->
+            <div class="p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-2">
+              <div class="text-xs text-[#1E3A5F]"><strong>Chiffrage approfondi Uzéa :</strong> analyse toute l’ampleur réelle des travaux en <strong>2 versions</strong> (<em>Optimiste</em> vs <em>Qualité-Prix Optimal &amp; Écologique</em>) + <strong>audit écologique scientifique long terme</strong> (alerte <strong class="text-[#DC2626]">rouge</strong> si contraire au Vivant).</div>
+              <button type="button" ${state.studioEstimating ? 'disabled' : ''} onclick="runNemaStudioEstimate(false)" class="w-full py-2.5 rounded-xl bg-[#1E3A5F] hover:bg-[#152E4A] text-white text-xs font-extrabold cursor-pointer">
+                ${state.studioEstimating ? '⏳ Uzéa analyse l’ampleur des travaux…' : '✨ Analyser & chiffrer les 2 scénarios avec Uzéa'}
+              </button>
+            </div>
+
+            ${state.studioEstimating ? `
+              <div class="p-3.5 rounded-xl bg-white border border-[#BFDBFE] text-xs text-[#1E3A5F] animate-pulse space-y-1">
+                <div class="font-bold">✨ Uzéa cherche et chiffre chaque poste…</div>
+                <div class="text-[11px] text-[#57534E]">Études/MOE, VRD, gros œuvre ou fournitures, matériaux écologiques, entretien annuel et impact sur le budget participatif.</div>
+              </div>
+            ` : est ? `
+              <div class="p-3 rounded-xl border space-y-2.5 text-xs animate-fade" style="background:${est.feasibility.bg}; border-color:${est.feasibility.border};">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold" style="color:${est.feasibility.color}">✨ ${escapeHtml(est.scaleLabel || 'Analyse Uzéa')}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-[#1E3A5F]">${escapeHtml(est.competence)}</span>
+                </div>
+
+                ${est.scopeAnalysis ? `<p class="text-[11.5px] text-[#1C1917] leading-relaxed bg-white/80 rounded-lg p-2">${escapeHtml(est.scopeAnalysis)}</p>` : ''}
+
+                <!-- 2 SCÉNARIOS COMPARÉS CLIQUABLES -->
+                ${est.optimistic && est.optimal ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="selectStudioEstimateScenario('optimistic')" class="text-left p-2.5 rounded-xl border-2 cursor-pointer transition ${selScen === 'optimistic' ? 'bg-white border-[#1F5E3B] shadow-sm' : 'bg-white/70 border-[#E4DCCE]'}">
+                      <div class="text-[10px] font-extrabold uppercase text-[#1F5E3B]">🟢 Version Optimiste</div>
+                      <div class="font-roman text-sm font-extrabold text-[#1C1917] tabular-nums mt-0.5">${formatEuro(est.optimistic.total)}</div>
+                      <p class="text-[10.5px] text-[#57534E] mt-1 leading-snug">${escapeHtml(est.optimistic.summary)}</p>
+                    </button>
+                    <button type="button" onclick="selectStudioEstimateScenario('optimal')" class="text-left p-2.5 rounded-xl border-2 cursor-pointer transition ${selScen === 'optimal' ? 'bg-white border-[#1E3A5F] shadow-sm' : 'bg-white/70 border-[#E4DCCE]'}">
+                      <div class="text-[10px] font-extrabold uppercase text-[#1E3A5F]">🌿 Qualité-Prix Optimal ★</div>
+                      <div class="font-roman text-sm font-extrabold text-[#1C1917] tabular-nums mt-0.5">${formatEuro(est.optimal.total)}</div>
+                      <p class="text-[10.5px] text-[#57534E] mt-1 leading-snug">${escapeHtml(est.optimal.summary)}</p>
+                    </button>
+                  </div>
+                ` : ''}
+
+                <div class="text-[11px] font-bold" style="color:${est.feasibility.color}">Faisabilité : ${escapeHtml(est.feasibility.level)}</div>
+
+                <div class="bg-white/90 rounded-lg p-2.5 space-y-1 text-[11px]">
+                  <div class="font-bold text-[#1C1917] pb-0.5 border-b border-[#EFEAE0]">Décomposition complète (version Qualité-Prix Optimal) :</div>
+                  ${est.breakdown.map(b => `<div class="flex justify-between gap-2"><span>• ${escapeHtml(b.label)}</span><strong class="tabular-nums shrink-0">${formatEuro(b.cost)}</strong></div>`).join('')}
+                  ${est.annualMaintenance ? `<div class="flex justify-between gap-2 pt-1 mt-1 border-t border-[#EFEAE0] text-[#1E3A5F]"><span>🔧 Entretien / exploitation annuel estimé</span><strong class="tabular-nums shrink-0">~${formatEuro(est.annualMaintenance)}/an</strong></div>` : ''}
+                </div>
+
+                ${est.ecoAudit && typeof renderScientificEcoCardHtml === 'function' ? renderScientificEcoCardHtml(est.ecoAudit) : ''}
+
+                ${est.ecoMaterials && est.ecoMaterials.length ? `<div class="bg-[#EEF7F1] border border-[#B8DBC4] rounded-lg p-2 text-[11px] text-[#1F5E3B]"><strong>🌿 Matériaux écologiques recommandés :</strong> ${escapeHtml(est.ecoMaterials[0])}</div>` : ''}
+
+                ${est.budgetImpact ? `<div class="bg-white/90 border border-[#E4DCCE] rounded-lg p-2 text-[11px] text-[#1C1917] leading-relaxed">${escapeHtml(est.budgetImpact).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>` : ''}
+
+                <div class="text-[11px] text-[#44403C] space-y-0.5">
+                  <div class="font-bold">Points techniques &amp; réglementaires à anticiper :</div>
+                  ${est.checks.map(c => `<div>– ${escapeHtml(c)}</div>`).join('')}
+                </div>
+                <div class="text-[10px] italic text-[#57534E]">${escapeHtml(est.sourceLabel || 'Estimation indicative Uzéa')} — l’instruction finale appartient aux services techniques.</div>
+              </div>
+            ` : ''}
+
+            <div class="text-xs font-bold text-[#1C1917] pt-1">Ou choisissez manuellement votre tranche :</div>
+            ${tiers.map(t => `<button type="button" onclick="selectCostTier('${t.val}', '${t.label}')" class="w-full text-left px-3 py-2 rounded-xl border text-xs cursor-pointer flex justify-between ${d.costTier===t.val?'bg-[#FFFBEB] border-[#92400E] text-[#78350F] font-bold':'bg-white border-[#E4DCCE]'}"><span>${t.label}</span><span>${d.costTier===t.val?'●':'○'}</span></button>`).join('')}
+          </div>
+        `;
+      } else if (step === 4) {
+        stepBody = `
+          <div class="space-y-3">
+            ${state.studioEstimate && state.studioEstimate.ecoAudit && typeof renderScientificEcoCardHtml === 'function' ? renderScientificEcoCardHtml(state.studioEstimate.ecoAudit) : ''}
+            <div><label class="block text-xs font-bold mb-1">Impact sur le Vivant</label><select onchange="updateDraft('livingImpact', this.value)" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs"><option ${d.livingImpact.startsWith('Positif')?'selected':''}>Positif — réduit la chaleur et préserve l’eau</option><option ${d.livingImpact.startsWith('Très positif')?'selected':''}>Très positif — biodiversité et sobriété</option></select></div>
+            <div><label class="block text-xs font-bold mb-1">Entretien prévu *</label><input type="text" value="${escapeHtml(d.maintenance)}" oninput="updateDraft('maintenance', this.value)" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs" /></div>
+            <div><label class="block text-xs font-bold mb-1">Risques possibles &amp; parades *</label><textarea rows="3" oninput="updateDraft('risksAndMitigation', this.value)" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs">${escapeHtml(d.risksAndMitigation)}</textarea></div>
+            <button type="button" onclick="aiFixDraftInStudio(false)" class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] text-[#1E3A5F] text-[11px] font-bold cursor-pointer">✨ Relire avec Uzéa</button>
+          </div>
+        `;
+      } else {
+        const ready = score >= 80; const q = getQuarter(d.territory);
+        stepBody = `<div class="space-y-3"><div class="p-3 rounded-xl border text-xs ${ready?'bg-[#EEF7F1] border-[#B8DBC4] text-[#1F5E3B]':'bg-[#FFFBEB] border-[#FDE68A] text-[#78350F]'}">${ready?`<strong>Dossier mature (${score}%) :</strong> prêt pour le Bac à sable 14j !`:`<strong>Incomplet (${score}% / 80% requis)</strong>`}</div><div class="bg-[#FAF8F4] p-3 rounded-xl border border-[#E4DCCE] text-xs space-y-1"><div class="font-roman font-bold text-sm">${escapeHtml(d.title)||'(Titre manquant)'}</div><div><strong>Quartier :</strong> ${q.full}</div><div><strong>Budget estimé :</strong> ${state.studioEstimate ? state.studioEstimate.rangeLabel : formatEuro(Number(d.costTier))}</div>${state.studioEstimate ? `<div><strong>Faisabilité indicative Uzéa :</strong> ${state.studioEstimate.feasibility.level}</div>` : ''}</div><button type="button" ${ready?'':'disabled'} onclick="publishDraftIdea()" class="w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer ${ready?'bg-[#92400E] text-white':'bg-[#D6CFC3] text-[#78716C]'}">Publier &amp; Alerter ${q.short}</button></div>`;
+      }
+
+      return `
+        <section class="card-nimes p-3.5 space-y-3 animate-fade">
+          <div class="flex items-start justify-between"><div><span class="text-[11px] font-bold uppercase text-[#92400E]">Méthode Anti-Idées en l’Air + IA</span><h2 class="font-roman text-[16px] font-bold">Studio d’Idées Citoyennes</h2></div><div class="text-right"><span class="text-[10px] text-[#57534E] block">Maturité</span><span class="text-sm font-extrabold tabular-nums ${score>=80?'text-[#1F5E3B]':'text-[#92400E]'}">${score}%</span></div></div>
+          <div class="w-full h-2 bg-[#ECE5D8] rounded-full overflow-hidden"><div style="width:${score}%" class="h-full ${score>=80?'bg-[#1F5E3B]':'bg-[#92400E]'}"></div></div>
+          <div class="flex gap-1 overflow-x-auto pill-scroll">${stepsLabels.map((l,i)=>`<button onclick="setStudioStep(${i+1})" class="px-2 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer ${i+1===step?'bg-[#92400E] text-white':i+1<step?'bg-[#EEF7F1] text-[#1F5E3B]':'bg-[#FAF7F0] text-[#57534E]'}">${l}</button>`).join('')}</div>
+          <div>${stepBody}</div>
+          <div class="flex justify-between pt-2 border-t border-[#ECE5D8]">
+            <button onclick="setStudioStep(${Math.max(1,step-1)})" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${step===1?'opacity-40 pointer-events-none':'bg-[#FAF7F0] cursor-pointer'}">← Précédent</button>
+            ${step<5?`<button onclick="setStudioStep(${step+1})" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#1C1917] text-white cursor-pointer">Suivant →</button>`:'<span class="text-[11px] text-[#57534E]">Finalisation</span>'}
+          </div>
+        </section>
+      `;
+    }
+
+    function setStudioStep(s) { state.studioStep = s; state.lastAiCheckMsg = ''; render(); }
+    function updateDraft(k, v) { state.draft[k] = v; }
+    function updateDraftTheme(v) { state.draft.theme = v; state.draft.competence = v==='Mobilité'?'CC Pays d’Uzès':'Ville d’Uzès'; render(); }
+    function toggleBeneficiary(b) { const a = state.draft.beneficiaries; const i = a.indexOf(b); if (i>=0) a.splice(i,1); else a.push(b); render(); }
+    function selectCostTier(val, label) { state.draft.costTier = val; state.draft.costLabel = label; render(); }
+    function prefillDemoIdea(silent) {
+      state.draft = { title: 'je voudrai des arbre, une fontaine et des ban pres du gardon a ales', territory: 'centre', theme: 'Eau & Fraîcheur', constat: 'par ce quil fais tro cho lete sur les quais du gardon et pres des halles, sa serai vraiment bien davoir de lombre et des fontaine pour les enfant et seniors', beneficiaries: ['Familles & Enfants','Seniors & PMR','Vivant & Biodiversité'], publicAccess: true, competence: 'Ville d’Uzès', costTier: '45000', costLabel: 'Micro-forêt (~45 000 €)', maintenance: 'arrosage raisonne par les services espaces verts d’Uzès', livingImpact: 'Positif — réduit la chaleur et préserve l’eau', risksAndMitigation: 'respect du passage pieton, des acces navette alesy et des zones de crue du gardon' };
+      state.studioEstimate = null;
+      state.lastAiCheckMsg = '💡 Exemple avec fautes chargé : cliquez sur « ✨ Corriger orthographe (Uzéa) » !';
+      if (!silent) render();
+    }
+    function publishDraftIdea() {
+      const d = state.draft;
+      state.posts.unshift({ id: Date.now(), type: 'Bac à sable (Nouveau · J+1/14)', author: 'Vous', territoryKey: d.territory, theme: d.theme, competence: d.competence, title: d.title.trim(), summary: d.constat.trim(), cost: state.studioEstimate ? formatEuro(state.studioEstimate.estimatedTotal) : formatEuro(Number(d.costTier)), maintenance: d.maintenance.trim(), livingImpact: d.livingImpact, ecoAudit: (state.studioEstimate && state.studioEstimate.ecoAudit) || (typeof computeScientificEcoAudit === 'function' ? computeScientificEcoAudit(d.title, d.constat, d.theme) : null), risks: d.risksAndMitigation.trim(), beneficiaries: [...d.beneficiaries], support: 1, nuance: 0, block: 0, userVote: 'support', threshold: 50, comments: [] });
+      state.studioStep = 1; state.selectedQuarter = d.territory; state.onlyMyAlertsFilter = false;
+      state.draft.title = ''; state.draft.constat = ''; state.draft.maintenance = ''; state.draft.risksAndMitigation = ''; state.lastAiCheckMsg = ''; state.studioEstimate = null;
+      switchTab('feed'); showToast('Idée publiée & abonnés du quartier alertés !');
+    }
+
+    // =========================================================================
+    // 10. QUARTIERS, ALERTES, MAIRE, ACCÈS & RENDU PRINCIPAL
+    // =========================================================================
+    function updateAlertBadges() {
+      const badge = document.getElementById('alertCountBadge');
+      const summary = document.getElementById('headerAlertSummary');
+      const qNames = state.alerts.quarters.map(k => getQuarter(k).short.split(' ')[0]);
+      if (badge) badge.textContent = state.alerts.quarters.length;
+      if (summary) {
+        if (state.alerts.quarters.length === 0 && state.alerts.domains.length === 0) summary.textContent = 'Aucune alerte active';
+        else {
+          const qTxt = qNames.length ? qNames.slice(0, 2).join(', ') + (qNames.length > 2 ? ` +${qNames.length - 2}` : '') : 'Tous quartiers';
+          summary.textContent = `Alertes : ${qTxt} · ${state.alerts.domains.length} domaine(s)`;
+        }
+      }
+    }
+
+    function openAlertsModal() {
+      const modal = document.getElementById('modalContent');
+      const matchingPosts = state.posts.filter(p => matchesUserAlerts(p.territoryKey, p.theme)).length;
+      modal.innerHTML = `
+        <div class="px-4 py-3 bg-white border-b border-[#E4DCCE] flex items-center justify-between gap-2">
+          <div><span class="text-[11px] font-bold uppercase text-[#92400E]">Alertes sur-mesure</span><h3 class="font-roman text-base font-bold">Mes Quartiers &amp; Domaines suivis</h3></div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-[#FAF7F0] font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-4 text-xs">
+          <div class="bg-[#EEF7F1] border border-[#B8DBC4] rounded-xl p-3 text-[#1F5E3B]"><strong>Zéro bruit :</strong> actuellement <strong>${matchingPosts} projet(s)</strong> correspondent à vos choix.</div>
+          <div class="space-y-2"><div class="font-bold">1. Mes quartiers &amp; communes</div><div class="flex flex-wrap gap-1.5">${QUARTERS.map(q=>{const a=state.alerts.quarters.includes(q.key);return `<button onclick="toggleAlertQuarter('${q.key}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer ${a?'bg-[#92400E] text-white border-[#92400E]':'bg-white text-[#57534E] border-[#DFD6C7]'}">${a?'✓ ':'+ '}${q.short}</button>`;}).join('')}</div></div>
+          <div class="space-y-2"><div class="font-bold">2. Mes domaines prioritaires</div><div class="flex flex-wrap gap-1.5">${DOMAINS.map(dom=>{const a=state.alerts.domains.includes(dom);return `<button onclick="toggleAlertDomain('${dom}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border cursor-pointer ${a?'bg-[#1E3A5F] text-white border-[#1E3A5F]':'bg-white text-[#57534E] border-[#DFD6C7]'}">${a?'✓ ':'+ '}${dom}</button>`;}).join('')}</div></div>
+          <div class="flex gap-2"><button onclick="applyMyAlertsOnFeed()" class="flex-1 py-2.5 rounded-xl bg-[#1C1917] text-white font-bold cursor-pointer">Filtrer le fil</button><button onclick="closeModal(); showToast('Alertes enregistrées !');" class="px-4 py-2.5 rounded-xl bg-[#92400E] text-white font-bold cursor-pointer">Enregistrer</button></div>
+        </div>
+      `;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function toggleAlertQuarter(key) { const arr = state.alerts.quarters; const idx = arr.indexOf(key); if (idx >= 0) arr.splice(idx, 1); else arr.push(key); updateAlertBadges(); openAlertsModal(); render(); }
+    function toggleAlertDomain(dom) { const arr = state.alerts.domains; const idx = arr.indexOf(dom); if (idx >= 0) arr.splice(idx, 1); else arr.push(dom); updateAlertBadges(); openAlertsModal(); render(); }
+    function applyMyAlertsOnFeed() { state.onlyMyAlertsFilter = true; state.selectedQuarter = 'all'; closeModal(); switchTab('feed'); }
+    function matchesUserAlerts(territoryKey, domain) { return (state.alerts.quarters.length === 0 || state.alerts.quarters.includes(territoryKey)) && (state.alerts.domains.length === 0 || state.alerts.domains.includes(domain)); }
+
+    function formatEuro(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+    function escapeHtml(str) { return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function showToast(msg) { const b = document.getElementById('toastContainer'); document.getElementById('toastText').textContent = msg; b.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => b.classList.add('hidden'), 2800); }
+    function setShellMode(mode) {
+      const shell = document.getElementById('appShell');
+      const bMob = document.getElementById('btnViewMobile');
+      const bWide = document.getElementById('btnViewWide');
+      shell.classList.toggle('wide-mode', mode === 'wide');
+      bWide.className = mode === 'wide' ? 'px-2.5 py-1 rounded-lg bg-[#1C1917] text-white font-medium cursor-pointer' : 'px-2.5 py-1 rounded-lg bg-white border border-[#DFD6C7] text-[#1C1917] font-medium cursor-pointer';
+      bMob.className = mode === 'mobile' ? 'px-2.5 py-1 rounded-lg bg-[#1C1917] text-white font-medium cursor-pointer' : 'px-2.5 py-1 rounded-lg bg-white border border-[#DFD6C7] text-[#1C1917] font-medium cursor-pointer';
+    }
+    function updateBudgetBadge() { const b = document.getElementById('budgetBadge'); const c = state.selectedBudgetIds.length; b.textContent = c; b.classList.toggle('hidden', c === 0); }
+    function switchTab(tab) { state.activeTab = tab; document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab)); document.getElementById('appScroll').scrollTop = 0; render(); }
+    function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+    document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    function toggleFeedFilters() { state.showFeedFilters = !state.showFeedFilters; render(); }
+
+    function renderFeed() {
+      const themes = ['all', 'Eau & Fraîcheur', 'Mobilité', 'Solidarité & Communs', 'Culture & Patrimoine'];
+      const filtered = state.posts.filter(p => state.onlyMyAlertsFilter ? matchesUserAlerts(p.territoryKey, p.theme) : (state.selectedQuarter === 'all' || p.territoryKey === state.selectedQuarter) && (state.feedTheme === 'all' || p.theme === state.feedTheme));
+      const hasExtraFilter = state.onlyMyAlertsFilter || state.feedTheme !== 'all';
+
+      const cardsHtml = filtered.length ? filtered.map(p => {
+        const q = getQuarter(p.territoryKey);
+        const total = p.support + p.nuance + p.block;
+        const pctSupport = Math.round((p.support / total) * 100);
+        const pctNuance = Math.round((p.nuance / total) * 100);
+        return `
+          <article class="card-nimes p-4 space-y-3 animate-fade">
+            <div class="flex items-center justify-between gap-2">
+              <span style="background:${q.bg};color:${q.color}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold truncate">📍 ${q.short}</span>
+              <span class="text-xs font-bold tabular-nums text-[#57534E] bg-[#FAF7F0] px-2.5 py-0.5 rounded-lg border border-[#E4DCCE] shrink-0">${p.cost}</span>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-roman text-[15px] font-bold leading-snug text-[#1C1917]">${p.title}</h3>
+              <p class="text-xs text-[#57534E] leading-relaxed">${p.summary}</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px]"><span class="font-semibold text-[#1F5E3B]">Consensus ${pctSupport}%</span><span class="text-[#57534E]">${p.support} soutiens</span></div>
+              <div class="w-full h-2 rounded-full overflow-hidden flex bg-[#ECE5D8]"><div style="width:${pctSupport}%" class="bg-[#1F5E3B]"></div><div style="width:${pctNuance}%" class="bg-[#D99B26]"></div><div style="width:${100-pctSupport-pctNuance}%" class="bg-[#92400E]"></div></div>
+            </div>
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-[#F0EAE0]">
+              <div class="flex gap-1.5">
+                <button onclick="votePost(${p.id},'support')" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${p.userVote==='support'?'bg-[#1F5E3B] text-white':'bg-[#EEF7F1] text-[#1F5E3B]'}">Soutenir (${p.support})</button>
+                <button onclick="votePost(${p.id},'nuance')" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${p.userVote==='nuance'?'bg-[#B45309] text-white':'bg-[#FFFBEB] text-[#9A6512]'}">Améliorer</button>
+              </div>
+              <button onclick="openPostDetail(${p.id})" class="text-xs font-bold text-[#1E3A5F] hover:underline cursor-pointer">Détails &amp; débat →</button>
+            </div>
+          </article>
+        `;
+      }).join('') : `<div class="card-nimes p-6 text-center space-y-2.5"><p class="font-roman font-bold">Aucun projet dans ce filtre</p><button onclick="resetFeedFilters()" class="px-4 py-2 rounded-xl bg-[#1C1917] text-white text-xs font-bold cursor-pointer">Tout afficher</button></div>`;
+
+      return `
+        <!-- Barre de quartiers épurée -->
+        <section class="space-y-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-0.5">
+            <button onclick="selectQuarter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer border ${!state.onlyMyAlertsFilter&&state.selectedQuarter==='all'?'bg-[#1C1917] text-white border-[#1C1917]':'bg-white text-[#57534E] border-[#E4DCCE]'}">Tous quartiers</button>
+            ${QUARTERS.map(q => {
+              const sel = !state.onlyMyAlertsFilter && state.selectedQuarter === q.key;
+              return `<button onclick="selectQuarter('${q.key}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer border ${sel?'bg-[#92400E] text-white border-[#92400E]':'bg-white text-[#1C1917] border-[#E4DCCE]'}">${q.short}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="toggleFeedFilters()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${state.showFeedFilters || hasExtraFilter ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-[#57534E] border-[#E4DCCE]'}">
+                Filtres${hasExtraFilter ? ' · Actifs' : ''}
+              </button>
+              <button onclick="toggleOnlyMyAlerts()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${state.onlyMyAlertsFilter ? 'bg-[#1F5E3B] text-white border-[#1F5E3B]' : 'bg-white text-[#57534E] border-[#E4DCCE]'}">
+                🔔 Mes alertes
+              </button>
+            </div>
+            <span class="text-[11px] text-[#57534E] shrink-0">${filtered.length} projet${filtered.length > 1 ? 's' : ''}</span>
+          </div>
+
+          ${state.showFeedFilters ? `
+            <div class="card-nimes p-2.5 flex items-center gap-1.5 overflow-x-auto pill-scroll animate-fade">
+              ${themes.map(t => `<button onclick="setFeedTheme('${t}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer ${!state.onlyMyAlertsFilter&&state.feedTheme===t?'bg-[#1E3A5F] text-white':'bg-[#FAF7F0] text-[#57534E]'}">${t==='all'?'Tous domaines':t}</button>`).join('')}
+            </div>
+          ` : ''}
+        </section>
+
+        <div class="space-y-3.5">${cardsHtml}</div>
+      `;
+    }
+
+    function selectQuarter(key) { state.onlyMyAlertsFilter = false; state.selectedQuarter = key; render(); }
+    function toggleOnlyMyAlerts() { state.onlyMyAlertsFilter = !state.onlyMyAlertsFilter; render(); }
+    function resetFeedFilters() { state.onlyMyAlertsFilter = false; state.selectedQuarter = 'all'; state.feedTheme = 'all'; render(); }
+    function setFeedTheme(t) { state.onlyMyAlertsFilter = false; state.feedTheme = t; render(); }
+    function votePost(id, kind) { const p = state.posts.find(x=>x.id===id); if(!p)return; if(p.userVote===kind){p[kind]--;p.userVote=null;}else{if(p.userVote)p[p.userVote]--;p[kind]++;p.userVote=kind;} render(); }
+    function openPostDetail(id) {
+      const p = state.posts.find(x=>x.id===id); if(!p)return; const q = getQuarter(p.territoryKey);
+      document.getElementById('modalContent').innerHTML = `
+        <div class="px-4 py-3 bg-white border-b border-[#E4DCCE] flex justify-between gap-2"><div class="min-w-0"><span class="text-[11px] font-bold" style="color:${q.color}">📍 ${q.full} · ${p.type}</span><h3 class="font-roman text-sm font-bold truncate">${p.title}</h3></div><button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-[#FAF7F0] font-bold cursor-pointer">✕</button></div>
+        <div class="p-4 overflow-y-auto space-y-3 text-xs"><p class="text-[#57534E]">Proposé par <strong class="text-[#1C1917]">${p.author}</strong> · ${p.theme}</p><p>${p.summary}</p><div class="card-nimes p-3 space-y-1"><div><strong>Coût :</strong> ${p.cost} (${p.competence})</div><div><strong>Entretien :</strong> ${p.maintenance}</div><div><strong>Vivant :</strong> ${p.livingImpact}</div><div><strong>Vigilance :</strong> ${p.risks}</div></div><div class="space-y-2"><div class="font-bold">Discussion (${p.comments.length})</div>${p.comments.map(c=>`<div class="bg-white p-2.5 rounded-xl border border-[#E4DCCE]"><div class="font-semibold text-[#1E3A5F] text-[11px]">${c.author}</div><p>${c.text}</p></div>`).join('')||'<p class="italic text-[#57534E]">Aucun commentaire.</p>'}</div><form onsubmit="submitComment(event,${p.id})" class="flex gap-1.5"><input id="newCommentInput" type="text" required placeholder="Améliorer cette idée..." class="flex-1 bg-white border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs" /><button type="button" onclick="fixCommentInput()" class="px-2.5 py-2 rounded-xl bg-[#EFF6FF] text-[#1E3A5F] font-bold cursor-pointer">✨</button><button type="submit" class="px-3 py-2 rounded-xl bg-[#92400E] text-white font-semibold cursor-pointer">Envoyer</button></form></div>
+      `;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+    function fixCommentInput() { const i = document.getElementById('newCommentInput'); if(!i||!i.value.trim())return; i.value = correctFrenchText(i.value).corrected; showToast('✨ Corrigé par Uzéa !'); }
+    function submitComment(e, id) { e.preventDefault(); const i = document.getElementById('newCommentInput'); if(!i.value.trim())return; state.posts.find(x=>x.id===id).comments.push({author:'Vous',text:i.value.trim()}); openPostDetail(id); render(); }
+
+    function renderEvents() {
+      return `
+        <section class="space-y-3.5 animate-fade">
+          <div class="card-nimes p-4 bg-[#FDF8EC] border-[#FDE68A]"><h2 class="font-roman text-[16px] font-bold">Rencontres avec le Maire &amp; les Élus</h2><p class="text-xs text-[#57534E] mt-1">Réservez en salle ou vidéo et votez les questions prioritaires.</p></div>
+          ${state.events.map(ev => {
+            const q = getQuarter(ev.territoryKey);
+            return `<article class="card-nimes p-4 space-y-3"><div><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFFBEB] text-[#92400E]">${ev.date}</span><span style="background:${q.bg};color:${q.color}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">📍 ${q.short}</span></div><h3 class="font-roman text-[15px] font-bold mt-1.5">${ev.title}</h3><p class="text-xs text-[#57534E] mt-0.5">${ev.place}</p></div><div class="flex flex-wrap justify-between items-center gap-2 bg-[#FAF8F4] p-2.5 rounded-xl border border-[#ECE5D8]"><span class="text-xs">${ev.registered?`<strong class="text-[#1F5E3B]">✓ Inscrit (${ev.mode})</strong>`:`<strong>${ev.seatsLeft}</strong> places`}</span><div class="flex gap-1.5"><button onclick="registerEvent(${ev.id},'Salle')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${ev.registered&&ev.mode==='Salle'?'bg-[#1F5E3B] text-white':'bg-[#92400E] text-white'}">En salle</button><button onclick="registerEvent(${ev.id},'Direct Vidéo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ev.registered&&ev.mode==='Direct Vidéo'?'bg-[#1E3A5F] text-white':'bg-white border border-[#D8CEBE]'}">Vidéo</button></div></div><div class="space-y-2"><div class="text-[11px] font-bold uppercase text-[#57534E]">Questions prioritaires</div>${ev.questions.sort((a,b)=>b.votes-a.votes).map(item=>`<div class="flex justify-between items-center gap-2 bg-white p-2.5 rounded-xl border border-[#ECE5D8]"><p class="text-xs">${item.text}</p><button onclick="voteQuestion(${ev.id},'${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${item.voted?'bg-[#1F5E3B] text-white':'bg-[#FAF7F0] border border-[#DFD6C7]'}">▲ ${item.votes}</button></div>`).join('')}<form onsubmit="addQuestion(event,${ev.id})" class="flex gap-1.5 pt-1"><input id="qInput-${ev.id}" type="text" required placeholder="Poser une question..." class="flex-1 bg-[#FAF8F4] border border-[#D8CEBE] rounded-lg px-3 py-2 text-xs" /><button type="button" onclick="fixQuestionInput(${ev.id})" class="px-2.5 py-2 rounded-lg bg-[#EFF6FF] text-[#1E3A5F] text-xs font-bold cursor-pointer">✨</button><button type="submit" class="px-3 py-2 rounded-lg bg-[#1C1917] text-white text-xs font-semibold cursor-pointer">Poser</button></form></div></article>`;
+          }).join('')}
+          <div class="card-nimes p-4 space-y-2"><h3 class="font-roman text-sm font-bold">Engagements suivis</h3>${state.commitments.map(c=>`<div class="flex justify-between gap-2 text-xs py-1.5 border-b border-[#F2ECE2] last:border-0"><span>${c.date} · ${c.text}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 bg-[#EEF7F1] text-[#1F5E3B]">${c.status}</span></div>`).join('')}</div>
+        </section>
+      `;
+    }
+    function fixQuestionInput(evId) { const i=document.getElementById(`qInput-${evId}`); if(!i||!i.value.trim())return; i.value=correctFrenchText(i.value).corrected.replace(/\.$/,' ?'); showToast('✨ Corrigé !'); }
+    function registerEvent(id, mode) { const ev=state.events.find(x=>x.id===id); if(!ev.registered&&mode==='Salle'&&ev.seatsLeft>0)ev.seatsLeft--; ev.registered=true; ev.mode=mode; render(); showToast(`Inscrit (${mode}) !`); }
+    function voteQuestion(evId, qId) { const q=state.events.find(x=>x.id===evId).questions.find(y=>y.id===qId); q.voted=!q.voted; q.votes+=q.voted?1:-1; render(); }
+    function addQuestion(e, evId) { e.preventDefault(); const i=document.getElementById(`qInput-${evId}`); if(!i.value.trim())return; state.events.find(x=>x.id===evId).questions.push({id:'q'+Date.now(),text:i.value.trim(),votes:1,voted:true}); render(); }
+
+    function renderInclusion() {
+      let body = '';
+      if (state.inclusionSubTab === 'procuration') {
+        body = `<div class="card-nimes p-4 space-y-3 animate-fade"><div class="flex justify-between items-start gap-2"><div><span class="text-[11px] font-bold text-[#1F5E3B] uppercase">Dérogation Civique Simplifiée</span><h3 class="font-roman text-[15px] font-bold">Aider un proche sans smartphone</h3></div><span class="px-2 py-0.5 rounded-lg bg-[#FAF7F0] border text-xs font-bold shrink-0">${state.procurationsUsed}/${state.maxProcurations}</span></div><p class="text-xs text-[#57534E]">Code Foyer + appel vocal automatique de confirmation. <strong>0 saisie en mairie.</strong></p>${state.procurationsUsed < state.maxProcurations ? `<form onsubmit="submitProcuration(event)" class="space-y-2.5"><input id="procCode" type="text" required value="UZE-30700-4821" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs font-mono" /><input id="procPhone" type="tel" required value="04 66 03 48 48" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs" /><select id="procProject" class="w-full bg-[#FAF8F4] border border-[#D8CEBE] rounded-xl px-3 py-2 text-xs">${state.budgetProjects.map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select><button type="submit" class="w-full py-2.5 rounded-xl bg-[#1F5E3B] text-white text-xs font-bold cursor-pointer">Confirmer par appel vocal &amp; voter</button></form>` : `<div class="bg-[#FDF8EC] p-3 rounded-xl text-xs">Plafond atteint (2/2).</div>`}${state.procurationsList.map(pr=>`<div class="text-xs bg-[#EEF7F1] p-2 rounded-lg text-[#1F5E3B] flex justify-between"><span>Code <strong>${pr.code}</strong> validé</span><strong>✓</strong></div>`).join('')}</div>`;
+      } else if (state.inclusionSubTab === 'allo') {
+        body = `<div class="card-nimes p-4 space-y-3 animate-fade"><h3 class="font-roman text-[15px] font-bold">« Allô Uzès Citoyen » — 04 66 03 48 48</h3><p class="text-xs text-[#57534E]">Serveur vocal gratuit avec IA Uzéa : vote, réservation Maire et dictée d’idées sur téléphone fixe. <strong>0 heure d’agent.</strong></p><div class="bg-[#1C1917] text-white rounded-xl p-3 space-y-2 text-xs"><button onclick="showToast('Vocal : Vote budget validé !')" class="w-full text-left px-3 py-2.5 rounded-lg bg-white/10 cursor-pointer"><strong>Touche 1</strong> — Voter le Budget de mon quartier</button><button onclick="showToast('Vocal : Place réservée !')" class="w-full text-left px-3 py-2.5 rounded-lg bg-white/10 cursor-pointer"><strong>Touche 2</strong> — Réserver une rencontre Maire</button><button onclick="showToast('Vocal : Idée transcrite par Uzéa !')" class="w-full text-left px-3 py-2.5 rounded-lg bg-white/10 cursor-pointer"><strong>Touche 3</strong> — Dicter une idée à voix haute</button></div></div>`;
+      } else {
+        body = `<div class="card-nimes p-4 space-y-2.5 animate-fade"><h3 class="font-roman text-[15px] font-bold">Bulletin Auto-Scanné (OMR) — le bulletin municipal de Uzès</h3><p class="text-xs text-[#57534E]">Encart détachable à cases à noircir déposé en urnes partenaires (Halles de l’Abbaye, Mairie Prim, Médiathèque Daudet, pharmacies). Lecture optique : <strong>60 bulletins/minute</strong>, 0 saisie manuelle.</p></div>`;
+      }
+      return `
+        <section class="space-y-3.5 animate-fade">
+          <div class="card-nimes p-4 bg-[#EFF6FF] border-[#BFDBFE] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 class="font-roman text-[15px] font-bold text-[#1C1917]">Options Malvoyants, Seniors &amp; Voix</h2>
+              <p class="text-xs text-[#57534E] mt-0.5">Accessibles sur toutes les pages dans le dépliant en haut.</p>
+            </div>
+            <button onclick="toggleA11yDrawer(true)" class="px-3 py-2 rounded-xl bg-[#1E3A5F] text-white text-xs font-bold shrink-0 cursor-pointer">♿ Ouvrir</button>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-roman text-sm font-bold px-1 text-[#1C1917]">Participer sans smartphone</h3>
+            <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-[#E4DCCE]"><button onclick="setInclusionSubTab('procuration')" class="flex-1 py-2 rounded-lg text-xs font-bold cursor-pointer ${state.inclusionSubTab==='procuration'?'bg-[#1F5E3B] text-white':'text-[#57534E]'}">Procuration</button><button onclick="setInclusionSubTab('allo')" class="flex-1 py-2 rounded-lg text-xs font-bold cursor-pointer ${state.inclusionSubTab==='allo'?'bg-[#1E3A5F] text-white':'text-[#57534E]'}">Allô Vocal</button><button onclick="setInclusionSubTab('papier')" class="flex-1 py-2 rounded-lg text-xs font-bold cursor-pointer ${state.inclusionSubTab==='papier'?'bg-[#B45309] text-white':'text-[#57534E]'}">Bulletin Scan</button></div>
+            ${body}
+          </div>
+
+          <div class="card-nimes p-4 bg-slate-900 text-white border-slate-700 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase text-emerald-300">Administration &amp; Maintenance</span>
+              <h3 class="font-roman text-[15px] font-bold mt-0.5">Uzéa Support Pro (Admin)</h3>
+              <p class="text-[11px] text-slate-300 mt-0.5">Modifier par tchat, diagnostiquer, auto-réparer et exporter.</p>
+            </div>
+            <button onclick="openAdminOverlay()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer">🛠️ Ouvrir</button>
+          </div>
+        </section>
+      `;
+    }
+    function setInclusionSubTab(t) { state.inclusionSubTab = t; render(); }
+    function submitProcuration(e) { e.preventDefault(); const code = document.getElementById('procCode').value.trim().toUpperCase(); const p = state.budgetProjects.find(x=>x.id===Number(document.getElementById('procProject').value)); if(p)p.votes++; state.procurationsUsed++; state.procurationsList.push({code}); render(); showToast(`Vote de ${code} confirmé !`); }
+
+    function render() {
+      const container = document.getElementById('appScroll');
+      if (state.activeTab === 'feed') container.innerHTML = renderFeed();
+      else if (state.activeTab === 'maville') container.innerHTML = renderMaVille();
+      else if (state.activeTab === 'studio') container.innerHTML = renderStudio();
+      else if (state.activeTab === 'budget') container.innerHTML = renderBudget();
+      else if (state.activeTab === 'events') container.innerHTML = renderEvents();
+      else if (state.activeTab === 'inclusion') container.innerHTML = renderInclusion();
+      updateBudgetBadge();
+      updateAlertBadges();
+    }
+
+    // Restaurer les réglages d'accessibilité choisis précédemment
+    try {
+      const savedFont = localStorage.getItem('uzes_font_size');
+      if (savedFont) setFontSize(savedFont, true);
+      const savedContrast = localStorage.getItem('uzes_high_contrast');
+      if (savedContrast === '1') setHighContrast(true, true);
+    } catch (e) {}
+
+    syncA11yPanel();
+    render();
+  </script>
+  <script src="./uzea-pro.js?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzès en Commun &amp; Uzéa IA — Présentation Exécutive Mairie</title>
+  <style>
+    :root {
+      --p: #92400E;
+      --p-dark: #78350F;
+      --sec: #2F5233;
+      --accent3: #1E3A5F;
+      --cream: #FAF7F0;
+      --stone: #E2DED3;
+      --ink: #1C1917;
+      --muted: #57534E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #1D140B; color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; background: #130D07; color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); position: sticky; top: 0; z-index: 30; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .brand-dot { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(150deg, #78350F 0%, #92400E 50%, #2F5233 120%); display: grid; place-items: center; font-size: 16px; border: 1px solid rgba(255,255,255,.25); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: transform .12s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: #F59E0B; color: #1C1917; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; }
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px 84px; }
+    .slide { display: none; width: 100%; max-width: 1020px; background: var(--cream); border-radius: 24px; padding: 38px 42px; box-shadow: 0 24px 64px rgba(0,0,0,.45); animation: fade .22s ease; }
+    .slide.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .kicker { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--p); background: #FFFBEB; border: 1px solid #FDE68A; padding: 5px 11px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-family: Georgia, serif; font-size: clamp(26px, 4vw, 39px); line-height: 1.15; color: #0F172A; margin-bottom: 14px; }
+    h2 { font-family: Georgia, serif; font-size: clamp(22px, 3.2vw, 31px); line-height: 1.2; color: #0F172A; margin-bottom: 14px; }
+    p.lead { font-size: 15.5px; color: var(--muted); line-height: 1.6; max-width: 820px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card { background: #fff; border: 1px solid var(--stone); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .card-dark { background: linear-gradient(150deg, #78350F 0%, #92400E 50%, #2F5233 120%); color: #fff; border-color: var(--p); }
+    .card-green { background: #ECFDF5; border-color: #BBF7D0; }
+    .card-red { background: #FEF2F2; border-color: #FECACA; }
+    .card-amber { background: #FFFBEB; border-color: #FDE68A; }
+    .card h3 { font-size: 15px; font-weight: 800; }
+    .card p, .card li { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .card-dark p, .card-dark li { color: #F1F5F9; }
+    .big-stat { font-size: 30px; font-weight: 900; color: var(--p); line-height: 1.1; }
+    .big-stat.light { color: #FBBF24; }
+    .big-stat.green { color: #15803D; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--stone); font-size: 13px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid #EFEAE0; }
+    th { background: var(--p-dark); color: #fff; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #15803D; font-weight: 800; }
+    .no { color: #B91C1C; font-weight: 700; }
+    .roi-box { background: #fff; border: 2px solid var(--p); border-radius: 18px; padding: 20px; margin-top: 14px; }
+    .roi-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .roi-controls label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .roi-controls input[type=range] { width: 100%; accent-color: var(--p); }
+    .bottombar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(6,18,27,.95); backdrop-filter: blur(8px); border-top: 1px solid rgba(255,255,255,.12); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; z-index: 40; }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.25); border: none; cursor: pointer; }
+    .dot.active { width: 28px; background: #FBBF24; }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    ul.clean li::before { content: "✓ "; color: #15803D; font-weight: 900; }
+    .card-dark ul.clean li::before { color: #FBBF24; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { background: #fff; color: var(--p); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--stone); }
+    @media (max-width: 680px) { .slide { padding: 24px 18px; } }
+    @media print { body { background: #fff; } .topbar, .bottombar { display: none !important; } .stage { display: block; padding: 0; } .slide { display: block !important; box-shadow: none; border: 1px solid #ddd; page-break-after: always; margin-bottom: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">🏰</div>
+      <span>Uzès en Commun · Présentation Exécutive Mairie &amp; CC Pays d’Uzès</span>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-gold" href="./index.html" target="_blank" rel="noopener">▶ Ouvrir la Démo Live</a>
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ Imprimer / PDF</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <span class="kicker">Ville d’Uzès &amp; CC Pays d’Uzès (35 communes) · Achat Direct Clé en Main</span>
+      <h1>Une application citoyenne sur mesure.<br/>Alertes officielles automatisées. Zéro abonnement captif.</h1>
+      <p class="lead">
+        <strong>Uzès en Commun + IA Uzéa</strong> réunit tout ce qui protège et simplifie la vie des habitants (8 520 habitants (32 000 hab. sur les 35 communes du Pays d’Uzès)) :
+        <strong>alertes automatiques 24h/24 Sécheresse VigiEau, Risque Feu Garrigue &amp; Gorges du Gardon</strong>, protection de la Vallée de l’Eure, gestion flux Marchés Mercredi/Samedi, signalement 15s, cantines Bio et <strong>Cockpit du Maire</strong>.
+      </p>
+      <div class="grid-3">
+        <div class="card card-dark">
+          <div class="big-stat light">0 sec</div>
+          <h3>Délai d’alerte automatique</h3>
+          <p>Connecté directement à VigiEau (INSEE 30334), Météo Feu Garrigue & Vigicrues Gardon : consignes & Push envoyés sans intervention humaine.</p>
+        </div>
+        <div class="card">
+          <div class="big-stat">100 %</div>
+          <h3>Propriété &amp; autonomie Mairie</h3>
+          <p>Achat direct sous le seuil légal (&lt; 60 000 € HT), code source cédé, option <strong>IA française Mistral</strong>, zéro loyer éditeur.</p>
+        </div>
+        <div class="card card-green">
+          <div class="big-stat green">🔬 Science</div>
+          <h3>Audit Écologique Long Terme</h3>
+          <p>Uzéa chiffre chaque idée en 2 scénarios et affiche une <strong>alerte rouge</strong> si un projet nuit au cycle de l’eau ou aux sols (BRGM/INRAE/CEREMA).</p>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="pill">🇫🇷 Option IA Française Mistral</span>
+        <span class="pill">🔥💧 Sentinel VigiEau & Feu Automatique (30334)</span>
+        <span class="pill">♿ RGAA 4.1 + Seniors sans smartphone</span>
+        <span class="pill">📡 Mode secours hors-ligne hebdo</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <span class="kicker">Innovation Décisive · Zéro Intervention Humaine</span>
+      <h2>Sentinel Uzège : Sécheresse VigiEau, Feu Garrigue & Gardon en pilotage automatique</h2>
+      <p class="lead">Contrairement aux applis d’alerte classiques où un élu ou agent doit saisir manuellement un message en pleine crise, <strong>Uzéa</strong> interroge en continu les serveurs officiels de l’État et déclenche les préconisations immédiatement.</p>
+      <div class="grid-2">
+        <div class="card card-dark">
+          <h3>📡 Flux officiels branchés en direct (24h/24)</h3>
+          <ul class="clean" style="margin-top:6px;">
+            
+              <li><strong>VigiEau État (INSEE 30334) :</strong> niveau officiel de sécheresse et restrictions légales en temps réel.</li>
+              <li><strong>Indice Feu de Forêt / Garrigue temps réel :</strong> température, vent &amp; humidité pour la Vallée de l’Eure et les massifs.</li>
+              <li><strong>Hub’Eau / Vigicrues — Gardon Russan (V718401501) :</strong> surveillance crues cévenoles en aval d’Uzès.</li>
+              <li><strong>Alerte Argiles (RGA) :</strong> rappels préventifs adaptés aux 96 % de bâtis exposés à Uzès.</li>
+            
+          </ul>
+        </div>
+        <div class="card card-red">
+          <h3>🚨 Ce que Uzéa déclenche seule dès qu’un seuil tombe</h3>
+          <ul style="margin-left:16px; display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+            <li>Passage automatique du bandeau d’accueil en <strong>🟠 Orange</strong> ou <strong>🔴 Rouge</strong>.</li>
+            <li>Affichage des <strong>consignes exactes du territoire</strong> (fermeture massifs, interdiction feux/OLD, protection Source de l’Eure, restrictions VigiEau).</li>
+            <li>Envoi automatique d’une <strong>Notification Push</strong> + message proactif de <strong>Uzéa</strong> dans le tchat.</li>
+            <li><strong>Boutons « Test Démo » intégrés</strong> pour simuler une alerte réelle aujourd’hui devant le conseil municipal !</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <span class="kicker">Conçu pour le quotidien des habitants</span>
+      <h2>6 services concrets adaptés aux enjeux réels de Ville d’Uzès</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>✨ Uzéa · IA Citoyenne &amp; Science</h3>
+          <p>Répond 24h/24 sur la commune + démarches d’État (CAF, ANTS, impôts), chiffre les projets en <strong>2 scénarios</strong> et détecte en <strong>🔴 rouge</strong> toute fausse bonne idée écologique (BRGM/INRAE/OFB/CEREMA).</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Signalement Éclair 15s + Suivi</h3>
+          <p>Motif + GPS + Photo (texte facultatif), routage automatique <strong>Ville d’Uzès / CC Pays d’Uzès</strong> et suivi <strong>Reçu → Programmé → Résolu</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>🍽️ Cantines Bio &amp; Vie Locale</h3>
+          <p>Menus scolaires de la semaine, Marchés Mercredi/Samedi, Vallée de l’Eure, Duché, L’Ombrière, Le Capitol, bus liO 115/121/126 et alertes Push par thème.</p>
+        </div>
+        <div class="card">
+          <h3>🤝 Entraide Voisins &amp; Coup de Pouce</h3>
+          <p>Réseau de solidarité de rue pour veiller sur les seniors lors des canicules, feux et sécheresses sans alourdir le CCAS.</p>
+        </div>
+        <div class="card">
+          <h3>🏛️ Projets, Avant/Après &amp; 100 €</h3>
+          <p>Curseur Avant/Après, <strong>Équipage Citoyen</strong> (bénévoles en 1 clic), budget participatif scellé (600 000 €) et pédagogie fiscale <em>Mes 100 €</em>.</p>
+        </div>
+        <div class="card">
+          <h3>♿ Zéro Exclusion (Sans Smartphone)</h3>
+          <p><strong>Code Foyer</strong> (<code>UZE-30700-4821</code>), accueil téléphonique <code>04 66 03 48 48</code>, bulletin OMR, texte <strong>Aa++</strong>, contraste fort et lecture vocale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <span class="kicker">Côté Mairie · Autonomie Totale des Agents</span>
+      <h2>Cockpit du Maire &amp; Uzéa Support Pro (PIN démo 30700)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 Pilotage &amp; Rapport Hebdo PDF A4</h3>
+          <ul class="clean">
+            <li>Thermomètre d’activité des 8 secteurs en temps réel.</li>
+            <li><strong>Synthèse Hebdo du Maire en 1 clic (PDF)</strong> prête pour le bureau municipal.</li>
+            <li>Alertes Push ciblées + export CSV des signalements pour les services techniques.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🛠️ Auto-Maintenance &amp; Secours Hors-Ligne</h3>
+          <ul class="clean">
+            <li>Diagnostic santé + <strong>Auto-Fix 1 clic</strong> + Snapshots (annulation immédiate).</li>
+            <li><strong>Base locale technique mise à jour chaque semaine :</strong> même si Internet coupe en pleine crise, Uzéa Support reste 100 % fonctionnel.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🧾 Coffre Confidentiel Factures</h3>
+          <ul class="clean">
+            <li>Calibrage privé des estimations sur les vrais prix de la commune (secret des affaires garanti, jamais visible côté public).</li>
+          </ul>
+        </div>
+        <div class="card card-dark">
+          <h3>🇫🇷 Souveraineté &amp; Passation Propre</h3>
+          <ul class="clean">
+            <li>Bascule en 1 clic sur <strong>Mistral AI (France/UE)</strong>, hébergement UE, 0 cookie pub, RGAA 4.1.</li>
+            <li><strong>Détachée à 100 % du créateur</strong> après livraison.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <span class="kicker">Comparatif Transparent</span>
+      <h2>Pourquoi les éditeurs SaaS ne vous proposent jamais l’autonomie</h2>
+      <table>
+        <thead>
+          <tr><th>Critère décisif</th><th>Éditeurs SaaS classiques</th><th>Uzès en Commun + Uzéa IA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Modèle économique</strong></td><td class="no">Loyer annuel à vie (PanneauPocket + CityAll + site…)</td><td class="yes">Achat direct unique · 0 loyer éditeur</td></tr>
+          <tr><td><strong>Alertes officielles automatisées</strong></td><td class="no">Saisie humaine manuelle obligatoire</td><td class="yes">Automatisées 24h/24 (Hub’Eau / VigiEau / Météo)</td></tr>
+          <tr><td><strong>IA citoyenne + Audit Écologique</strong></td><td class="no">Absent ou facturé &gt; 80 000 €</td><td class="yes">Inclus + Option Mistral France + Science BRGM/INRAE</td></tr>
+          <tr><td><strong>Maintenance hors connexion</strong></td><td class="no">Ticket support payant</td><td class="yes">Uzéa Support Pro + Base locale hebdo</td></tr>
+          <tr><td><strong>Déploiement habitants</strong></td><td class="no">6 à 12 mois + validation Stores</td><td class="yes">Immédiat en PWA sur citoyen.uzes.fr</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <span class="kicker">Offre Achat Direct &amp; Calculateur 3 Ans</span>
+      <h2>Un investissement amorti dès la première année (sous seuil &lt; 60 000 € HT)</h2>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card card-green">
+          <span class="kicker" style="margin-bottom:4px;">Option 1 · Commune seule</span>
+          <div class="big-stat green">18 500 € HT</div>
+          <p><strong>Ville d’Uzès</strong> clé en main, personnalisée, passation autonome incluse. <em>(Offre Commune Pilote Gard −25 % disponible !)</em></p>
+        </div>
+        <div class="card card-dark">
+          <span class="kicker" style="margin-bottom:4px; background:#FBBF24; color:#1C1917; border:none;">Option 2 · Mutualisé Intercommunalité</span>
+          <div class="big-stat light">38 000 € HT</div>
+          <p><strong>CC Pays d’Uzès (35 communes)</strong> : 1 seule signature sous seuil d’achat direct pour équiper toutes les mairies du territoire (~1086 €/commune) !</p>
+        </div>
+      </div>
+      <div class="roi-box">
+        <div class="roi-controls">
+          <div>
+            <label for="rSaas">Coût annuel actuel outils/alertes/site : <strong id="vSaas">14 000 €</strong>/an</label>
+            <input id="rSaas" type="range" min="6000" max="45000" step="1000" value="14000" oninput="calcRoi()" />
+          </div>
+          <div>
+            <label for="rCalls">Heures d’accueil économisées / mois : <strong id="vCalls">25 h</strong>/mois</label>
+            <input id="rCalls" type="range" min="10" max="100" step="5" value="25" oninput="calcRoi()" />
+          </div>
+          <div>
+            <label for="rPrice">Achat unique HT : <strong id="vPrice">18 500 €</strong></label>
+            <input id="rPrice" type="range" min="9000" max="45000" step="500" value="18500" oninput="calcRoi()" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div style="font-size:11px;color:var(--muted);font-weight:700;">Coût classique sur 3 ans</div><div id="outClassic" class="big-stat">42 000 €</div></div>
+          <div class="card card-green"><div style="font-size:11px;color:#15803D;font-weight:700;">Gain budgétaire net 3 ans</div><div id="outSave" class="big-stat green">+ 53 000 €</div></div>
+          <div class="card card-dark"><div style="font-size:11px;color:#CBD5E1;font-weight:700;">Retour sur investissement</div><div id="outPayback" class="big-stat light">8 mois</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <span class="kicker">Déploiement Habitants en 15 Jours</span>
+      <h2>Comment rendre Uzès en Commun accessible à tous les habitants</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="kicker" style="margin-bottom:6px;">1 · Domaine &amp; PWA</span>
+          <h3><code>citoyen.uzes.fr</code></h3>
+          <p>Mise en ligne HTTPS + bouton sur <code>uzes.fr</code>. Installation en <strong>1 tap</strong> sur iPhone &amp; Android via le mode PWA intégré (0 délai App Store).</p>
+        </div>
+        <div class="card">
+          <span class="kicker" style="margin-bottom:6px;">2 · QR Code Terrain</span>
+          <h3>Diffusion locale ciblée</h3>
+          <p>QR code dans le bulletin municipal, sur la Place aux Herbes les mercredis/samedis, Vallée de l’Eure, Mairie du Duché, Médiathèque, L’Ombrière et écoles.</p>
+        </div>
+        <div class="card card-green">
+          <span class="kicker" style="margin-bottom:6px;">3 · Zéro Exclu</span>
+          <h3>Seniors &amp; Passation</h3>
+          <p>Distribution du <strong>Code Foyer</strong>, permanence d’aide à l’installation au CCAS et <strong>coupure totale de mes accès</strong> dès passation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide">
+      <span class="kicker">Démo Live · Testez-la maintenant !</span>
+      <h2>4 gestes pour voir Uzès en Commun en action sur votre téléphone</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🎬 Scénario de démo (3 minutes)</h3>
+          <ol style="margin-left:18px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--muted); margin-top:6px;">
+            <li>Déplier <strong>🔥💧 Sentinel Uzège Auto (Feu Garrigue, VigiEau & Gardon) & Entraide</strong> : observer la cote réelle en direct, puis cliquer sur <strong>🔥 Feu Garrigue</strong> pour voir l’alerte automatique se déclencher seule !</li>
+            <li>Ouvrir <strong>✨ Uzéa IA</strong> : tester <em>« Est-ce écologique de mettre des citernes souterraines pour capter toute l’eau ? »</em> → voir l’<strong>alerte rouge scientifique</strong> + 2 scénarios de coût.</li>
+            <li>Ouvrir <strong>Ma Ville</strong> : menus Cantines Bio, services locaux et <strong>🔔 Alertes Push</strong>.</li>
+            <li>Ouvrir <strong>Accès → 🛠️ Uzéa Support Pro</strong> (PIN <code>30700</code>) : <strong>📊 Cockpit</strong>, Rapport Hebdo PDF et bascule <strong>Mistral France</strong>.</li>
+          </ol>
+        </div>
+        <div class="card card-dark" style="justify-content:center; align-items:flex-start; gap:14px;">
+          <h3>📱 Ouvrir l’application en direct</h3>
+          <p>Tourne déjà avec les vrais capteurs officiels de l’État pour Ville d’Uzès.</p>
+          <a class="btn btn-gold" style="font-size:14px; padding:12px 18px;" href="./index.html" target="_blank" rel="noopener">▶ Lancer Uzès en Commun Live ↗</a>
+          <p style="font-size:11.5px;">PIN Démonstration Admin : <code style="color:#FBBF24;font-weight:800;">30700</code></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <button class="btn btn-ghost" onclick="go(-1)">← Précédent</button>
+    <div class="dots" id="dots"></div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="counter" style="font-size:12px;color:#94A3B8;font-weight:700;">1 / 8</span>
+      <button class="btn btn-gold" onclick="go(1)">Suivant →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let idx = 0;
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('counter');
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dotsEl.innerHTML = slides.map((_, i) => `<button class="dot ${i===idx?'active':''}" onclick="jump(${i})"></button>`).join('');
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
+    }
+    function go(d) { idx = Math.max(0, Math.min(slides.length - 1, idx + d)); renderSlide(); }
+    function jump(i) { idx = i; renderSlide(); }
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+    function calcRoi() {
+      const saas = Number(document.getElementById('rSaas').value);
+      const hrs = Number(document.getElementById('rCalls').value);
+      const price = Number(document.getElementById('rPrice').value);
+      document.getElementById('vSaas').textContent = fmt(saas);
+      document.getElementById('vCalls').textContent = hrs + ' h';
+      document.getElementById('vPrice').textContent = fmt(price);
+      const classic3y = saas * 3;
+      const agentValue3y = hrs * 30 * 36;
+      const running3y = 30 * 36;
+      const netGain = (classic3y + agentValue3y) - (price + running3y);
+      const monthlyBenefit = (saas / 12) + (hrs * 30) - 30;
+      const paybackMonths = Math.max(2, Math.round(price / Math.max(100, monthlyBenefit)));
+      document.getElementById('outClassic').textContent = fmt(classic3y);
+      document.getElementById('outSave').textContent = (netGain >= 0 ? '+ ' : '') + fmt(netGain);
+      document.getElementById('outPayback').textContent = paybackMonths + ' mois';
+    }
+    renderSlide(); calcRoi();
+  </script>
+</body>
+</html>
