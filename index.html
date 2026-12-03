@@ -473,10 +473,10 @@
               <button onclick="toggleVocalSimBar()" class="text-[#57534E] cursor-pointer">Fermer</button>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="simulateVocalMessage('ar')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇲🇦 Arabe (Écoles)</button>
-              <button onclick="simulateVocalMessage('es')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇪🇸 Espagnol (Sorties)</button>
-              <button onclick="simulateVocalMessage('en')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇬🇧 Anglais (Marché / Duché)</button>
-              <button onclick="simulateVocalMessage('fr_oral')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇫🇷 Vocal Senior (Sécheresse / Feu)</button>
+              <button onclick="simulateVocalMessage('en')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇬🇧 English (Market / Duché / Bus)</button>
+              <button onclick="simulateVocalMessage('de')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇩🇪 Deutsch (Vallée de l’Eure)</button>
+              <button onclick="simulateVocalMessage('es')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇪🇸 Español (Cultura / Trufa)</button>
+              <button onclick="simulateVocalMessage('fr_oral')" class="px-2 py-1 rounded-lg bg-white border border-[#BFDBFE] text-[11px] font-semibold cursor-pointer">🇫🇷 Senior (Argiles RGA / Droits)</button>
             </div>
           </div>
 
@@ -1499,7 +1499,7 @@
 
     function simulateVocalMessage(lang) {
       const samples = {
-        ar: { flag: '🇲🇦 Arabe (vocal 0:09)', original: '« كيفاش نسجل ولدي في المدرسة والمطعم المدرسي في أليس؟ »', translated: 'Comment inscrire mon enfant à l’école et à la cantine scolaire à Uzès ?', query: 'ecole cantine inscription' },
+        de: { flag: '🇩🇪 Allemand (vocal 0:08)', original: '« Wie komme ich ohne Auto vom Markt Uzès zur Vallée de l’Eure oder zum Pont du Gard? »', translated: 'Comment aller sans voiture du marché d’Uzès à la Vallée de l’Eure ou au Pont du Gard ?', query: 'bus lio 126 pont du gard vallee de l eure' },
         es: { flag: '🇪🇸 Espagnol (vocal 0:08)', original: '« ¿Qué actividades culturales hay en Alès este fin de semana con niños? »', translated: 'Quelles sorties culturelles y a-t-il à Uzès ce week-end avec des enfants ?', query: 'sorties culture cratere mine temoin' },
         en: { flag: '🇬🇧 Anglais (vocal 0:07)', original: '« How does the Ales’Y bus or free shuttle from the Gardon parking work? »', translated: 'Comment fonctionnent les bus Ales’Y et la navette gratuite du parking du Gardon ?', query: 'alesy navette bleue parking gardon bus' },
         fr_oral: { flag: '🇫🇷 Vocal Senior (0:11)', original: '« Bonjour euh comment savoir si le Gardon monte et quelles aides existent pour protéger ma maison ? »', translated: 'Comment suivre les crues du Gardon et quelles aides existent pour protéger mon logement ?', query: 'inondation gardon vigicrues papi' }
@@ -2319,6 +2319,6 @@
     syncA11yPanel();
     render();
   </script>
-  <script src="./uzea-pro.js?v=1.0"></script>
+  <script src="./uzea-pro.js?v=1.1"></script>
 </body>
 </html>

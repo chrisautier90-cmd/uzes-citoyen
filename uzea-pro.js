@@ -6747,10 +6747,12 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
 ];
 
   const PUSH_TOPICS = [
-    { key: 'gardon_cevenole', icon: '🌊', label: 'Crues du Gardon, Vallée de l’Eure & Massifs & Cévenole (Urgence)' },
-    { key: 'canicule_ilots', icon: '🌡️', label: 'Canicule Cévennes & Îlots frais ouverts' },
-    { key: 'travaux_eau', icon: '🚧', label: 'Travaux, Voirie & Coupures d’eau (Eau Pays d’Uzès)' },
-    { key: 'cantines_ecoles', icon: '🍽️', label: 'Menus Cantines Bio & Infos Écoles' },
+    { key: 'auto_feu_old', icon: '🔥', label: 'Alerte auto Feu Garrigue, Vallée de l’Eure & Démarches OLD' },
+    { key: 'auto_eau_rga', icon: '💧', label: 'Alerte auto Eau (VigiEau), Droits Sécheresse & Argiles RGA' },
+    { key: 'auto_crue_gardon', icon: '🌊', label: 'Alerte auto Crues Gardon / Alzon (Vigicrues)' },
+    { key: 'culture_repli', icon: '🎭', label: 'Repli météo spectacles (Duché → L’Ombrière) & Fêtes' },
+    { key: 'mobilite_marches', icon: '🚌', label: 'Bus de la CCPU, liO & Accès Marchés (Mercredi / Samedi)' },
+    { key: 'cantines_ecoles', icon: '🍽️', label: 'Menus Cantines Bio Uzège & Infos Écoles' },
     { key: 'suivi_signalements', icon: '⚡', label: 'Suivi en direct de mes signalements' }
   ];
 
@@ -6762,7 +6764,7 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
   }
 
   function getPushState() {
-    if (!innov.pushTopics) innov.pushTopics = ['canicule_cevenole', 'travaux_eau', 'suivi_signalements'];
+    if (!innov.pushTopics) innov.pushTopics = ['auto_feu_old', 'auto_eau_rga', 'culture_repli', 'suivi_signalements'];
     if (!Array.isArray(innov.municipalAlerts)) {
       innov.municipalAlerts = [
         { id: 'al-1', time: 'Aujourd’hui', quarter: 'all', level: 'info', text: 'Menus cantines de la semaine en ligne (3 produits Bio & circuit court Gard).' }
@@ -6900,57 +6902,73 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
     lastNotifiedKey: ''
   };
 
+  function isAutoTopicEnabledForAlert(alertType) {
+    getPushState();
+    const topics = Array.isArray(innov.pushTopics) ? innov.pushTopics : [];
+    if (alertType === 'feu') return topics.includes('auto_feu_old');
+    if (alertType === 'secheresse') return topics.includes('auto_eau_rga');
+    if (alertType === 'crue') return topics.includes('auto_crue_gardon');
+    if (alertType === 'canicule') return topics.includes('auto_eau_rga') || topics.includes('auto_feu_old');
+    if (alertType === 'culture_repli') return topics.includes('culture_repli');
+    return true;
+  }
+
   function getSentinelProtocols(level, alertType, cMain, cUp) {
-    
     if (alertType === 'feu' && (level === 'rouge' || level === 'orange')) {
       return {
         headline: level === 'rouge'
-          ? '🔴 ALERTE ROUGE AUTO — RISQUE FEU DE FORÊT TRÈS SÉVÈRE (GARRIGUE & UZÈGE)'
-          : '🟠 ALERTE ORANGE AUTO — RISQUE FEU DE FORÊT ÉLEVÉ (GARRIGUE & VALLÉE DE L’EURE)',
+          ? '🔴 ALERTE AUTO — Risque Feu Très Sévère (Garrigue & Uzège)'
+          : '🟠 ALERTE AUTO — Risque Feu Élevé (Garrigue & Vallée de l’Eure)',
         advice: [
-          '🌲 ACCÈS AUX MASSIFS & GARRIGUES FORTEMENT DÉCONSEILLÉ / FERMÉ (Vallée de l’Eure, Gorges du Gardon, bois d’Uzège).',
-          '🔥 Interdiction absolue de tout feu, barbecue, cigarette en forêt et travaux générant des étincelles (disqueuse, débroussailleuse thermique).',
-          '🏠 Vérifiez vos Obligations Légales de Débroussaillement (OLD 50 m autour des habitations) et fermez volets/aérations en cas de fumée.',
-          '📞 Départ de feu : appelez immédiatement le 18 ou le 112 (ne tentez pas d’évacuer sans consigne des secours).'
+          '🌲 Accès massifs/garrigues déconseillé ou fermé (Vallée de l’Eure, Gorges du Gardon). Interdiction absolue feux, barbecues et travaux à étincelles.',
+          '📋 Vos démarches & droits OLD : obligation de débroussailler sur 50 m autour du bâti. Si la broussaille déborde chez un voisin, vous avez le droit légal de lui demander par écrit l’accès ou l’exécution.',
+          '♻️ Solution sans brûlage (interdit) : déchèteries & broyage végétaux via CC Pays d’Uzès (04 66 03 09 00) · Urgence feu : 18 ou 112.'
         ]
       };
     }
     if (alertType === 'secheresse' && (level === 'rouge' || level === 'orange')) {
       return {
-        headline: `💧 ALERTE AUTO VIGIEAU — ${sentinelState.vigieauLevel.toUpperCase()} (UZÈS · INSEE 30334)`,
+        headline: `💧 ALERTE AUTO VIGIEAU — ${sentinelState.vigieauLevel} (Vos droits & démarches)`,
         advice: [
-          '🚰 Restrictions légales Préfecture du Gard actives : interdiction d’arroser pelouses/espaces verts, de laver les véhicules hors station pro et de remplir les piscines privées.',
-          '💧 Préservons la Source de l’Eure et l’Alzon : arrosage potager uniquement la nuit si autorisé par l’arrêté VigiEau.',
-          '🏠 Vigilance Argiles (RGA — 96 % des bâtis à Uzès) : évitez les rejets d’eau ponctuels en pied de façade et surveillez l’apparition de fissures.'
+          '⚖️ Connaître vos droits exacts (éviter l’amende de 1 500 €) : vérifiez les usages autorisés/interdits selon votre profil (particulier, potager, pro, agricole) sur vigieau.gouv.fr.',
+          '🏠 Fissures liées aux argiles RGA (96 % des bâtis à Uzès) : photographiez les dégâts et envoyez immédiatement un courrier de signalement à la Mairie d’Uzès (04 66 03 48 48) pour appuyer la demande Catastrophe Naturelle (délai légal : 30 jours après arrêté au JO pour saisir l’assureur).',
+          '📞 Contacts utiles : Eau & dérogations Préfecture/DDTM Gard · Permanence rénovation/économie d’eau France Rénov’ CC Pays d’Uzès (04 66 03 09 00).'
         ]
       };
     }
     if (alertType === 'crue' && (level === 'rouge' || level === 'orange')) {
       return {
-        headline: `🌊 ALERTE AUTO CRUE CÉVENOLE — GARDON / ALZON (${cMain !== null ? 'Russan ' + cMain.toFixed(2) + ' m' : 'seuil atteint'})`,
+        headline: `🌊 ALERTE AUTO CRUE — Gardon / Alzon (${cMain !== null ? 'Russan ' + cMain.toFixed(2) + ' m' : 'seuil atteint'})`,
         advice: [
-          '🚗 Évitez absolument les ponts submersibles (Pont Saint-Nicolas, Gorges du Gardon, bas de la Vallée de l’Eure).',
-          '🚨 Ne vous engagez jamais sur une route inondée, même partiellement.',
-          '📞 Urgence : 18 / 112 · Mairie d’Uzès : 04 66 03 48 48.'
+          '🚗 Évitez les ponts submersibles (Pont Saint-Nicolas, Gorges du Gardon, bas Vallée de l’Eure) et toute route inondée.',
+          '📋 En cas de dégât des eaux : déclarez à votre assureur sous 5 jours ouvrés (ou 30 jours après arrêté CatNat) et signalez en Mairie d’Uzès (04 66 03 48 48).',
+          '📞 Urgence vitale : 18 / 112.'
         ]
       };
     }
-    
+    if (alertType === 'culture_repli') {
+      return {
+        headline: '🎭 INFO AUTO — Repli météo spectacle : Cour du Duché → L’Ombrière',
+        advice: [
+          '🌧️ En raison des conditions météo (vent/orage), la représentation prévue dans la Cour du Duché (Nuits Musicales / Estivales) est repliée à l’abri à L’Ombrière (3 place Croix-des-Palmiers).',
+          '🎫 Vos billets restent 100 % valables · Accès PMR (10 places réservées devant L’Ombrière) · Contact : 04 66 03 48 48.'
+        ]
+      };
+    }
     if (alertType === 'canicule') {
       return {
-        headline: `🌡️ ALERTE AUTO CANICULE (${sentinelState.weatherTemp} °C mesurés en direct)`,
+        headline: `🌡️ ALERTE AUTO CANICULE (${sentinelState.weatherTemp} °C en direct)`,
         advice: [
-          '💧 Buvez régulièrement sans attendre la soif, fermez volets le jour et aérez la nuit.',
-          '🌿 Îlots frais ouverts : ' + SENTINEL_CFG.coolSpots,
-          '🤝 Pensez à appeler un voisin âgé ou isolé (Entraide Voisins ci-dessous).'
+          '🌿 Îlots frais gratuits : Vallée de l’Eure, Jardin Médiéval, Arcades Place aux Herbes, Médiathèque Pays d’Uzès climatisée.',
+          '🤝 Démarche gratuite CCAS Uzès (04 66 03 48 48) : inscrivez un proche âgé ou isolé sur le Registre Canicule pour un appel quotidien de veille.'
         ]
       };
     }
     return {
-      headline: '🟢 Capteurs officiels en direct : situation normale',
+      headline: '🟢 Capteurs officiels en direct : situation normale à Uzès',
       advice: [
-        '✅ Surveillance automatique active 24h/24 (sans intervention humaine) sur les flux officiels de l’État.',
-        '🔔 Activez la cloche en haut pour être alerté(e) instantanément dès qu’un seuil officiel est franchi.'
+        '✅ Alertes automatiques 100 % optionnelles : choisissez uniquement les thèmes utiles via « ⚙️ Choisir mes alertes ».',
+        '📋 Besoin d’une démarche (Argiles RGA, CatNat, OLD, VigiEau, Bus CCPU) ? Ouvrez « Ma Ville » ou demandez à Uzéa.'
       ]
     };
   }
@@ -6961,14 +6979,21 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
     if (sentinelState.lastNotifiedKey === key) return;
     sentinelState.lastNotifiedKey = key;
 
-    // 1. Sync vigilance badge & open top bar automatically on Orange/Red
+    // RESPECT STRICT DES ALERTES OPTIONNELLES & PERSONNALISABLES :
+    // Si l'habitant a décoché ce thème (hors simulation manuelle explicite ou s'il l'a explicitement coupé), on ne le dérange pas !
+    const userWantsThisTopic = isAutoTopicEnabledForAlert(sentinelState.alertType);
+    if (!userWantsThisTopic) {
+      sentinelState.mutedByUserPref = true;
+      return;
+    }
+    sentinelState.mutedByUserPref = false;
+
     innov.vigilance = sentinelState.alertType === 'canicule' ? 'canicule' : 'cevenole';
     if (sentinelState.level === 'orange' || sentinelState.level === 'rouge') {
       innov.caniculeOpen = true;
     }
     saveInnovStore();
 
-    // 2. Enregistrer dans le fil d'alertes municipales reçues
     getPushState();
     innov.municipalAlerts.unshift({
       id: 'auto-' + Date.now(),
@@ -6980,31 +7005,29 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
     innov.municipalAlerts = innov.municipalAlerts.slice(0, 10);
     saveInnovStore();
 
-    // 3. Notification Push navigateur automatique (sans intervention humaine!)
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       try {
         new Notification(sentinelState.headline, {
-          body: (sentinelState.advice[0] || '') + ' — Source officielle État.'
+          body: (sentinelState.advice[0] || '') + ' — Préférence alerte Uzès en Commun.'
         });
       } catch (e) {}
     }
 
-    // 4. Message proactif automatique de Uzéa dans le tchat IA
     if (Array.isArray(state.aiMessages)) {
       const adviceMd = sentinelState.advice.map(a => '• ' + a).join('\n');
       state.aiMessages.push({
         id: 'auto-ai-' + Date.now(),
         role: 'ai',
-        badge: '🚨 Uzéa · Alerte Automatique Officielle',
-        text: `**${sentinelState.headline}**\n\n*Déclenchée automatiquement par les capteurs officiels (sans intervention humaine).*\n\n**Consignes immédiates de prévention :**\n${adviceMd}`,
+        badge: '🚨 Uzéa · Alerte & Démarches Auto',
+        text: `**${sentinelState.headline}**\n\n*Déclenchée selon vos préférences d’alertes (modifiable à tout moment dans 🔔 Mes Alertes).*\n\n**Démarches, droits & contacts utiles :**\n${adviceMd}`,
         sources: [
-          { label: 'Vigicrues Officiel', url: SENTINEL_CFG.vigicruesUrl },
-          { label: 'Météo-France Gard', url: 'https://vigilance.meteofrance.fr/fr/gard' },
-          { label: 'VigiEau Officiel', url: 'https://vigieau.gouv.fr/' }
+          { label: 'VigiEau Officiel (30334)', url: 'https://vigieau.gouv.fr/' },
+          { label: 'Géorisques Uzès (RGA / Crues)', url: 'https://www.georisques.gouv.fr/' },
+          { label: 'Mairie d’Uzès', url: 'https://www.uzes.fr/' }
         ],
         actions: [
-          { label: '🌊 Voir le panneau Sentinel →', fn: "nemaDeepNavigate({ tab: 'feed', openCanicule: true })" },
-          { label: '🤝 Aider un senior voisin', fn: "closeAiDrawer(); openEntraideModal()" }
+          { label: '⚙️ Personnaliser mes alertes →', fn: "closeAiDrawer(); openAlertsModal()" },
+          { label: '🛡️ Ouvrir Droits & Démarches →', fn: "nemaDeepNavigate({ tab: 'maville' })" }
         ]
       });
     }
@@ -7038,6 +7061,9 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
         sentinelState.fireRisk = 'Très Sévère (Rouge)';
         sentinelState.level = 'rouge';
         sentinelState.alertType = 'feu';
+      } else if (sentinelState.simulated === 'repli') {
+        sentinelState.level = 'orange';
+        sentinelState.alertType = 'culture_repli';
       } else if (sentinelState.simulated === 'drought') {
         sentinelState.vigieauLevel = 'Crise Sécheresse (Niveau 4/4)';
         sentinelState.vigieauCode = 4;
@@ -7168,14 +7194,18 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
           </div>
         ` : ''}
 
-        <!-- Test démo 1 clic pour présenter l'automatisation au Maire même par grand soleil -->
-        <div class="flex flex-wrap items-center gap-1 pt-1.5 border-t border-black/10 text-[10px]">
-          <span class="font-bold opacity-80">🎬 Test démo auto :</span>
-          
-            <button type="button" onclick="runAutomatedOfficialAlertSentinel('fire')" class="px-2 py-0.5 rounded-md bg-[#DC2626] text-white font-bold cursor-pointer">🔥 Feu Garrigue</button>
-            <button type="button" onclick="runAutomatedOfficialAlertSentinel('drought')" class="px-2 py-0.5 rounded-md bg-[#EA580C] text-white font-bold cursor-pointer">💧 Crise VigiEau</button>
-          
-          ${s.simulated ? `<button type="button" onclick="runAutomatedOfficialAlertSentinel(null)" class="px-2 py-0.5 rounded-md bg-[#1C1917] text-white font-bold cursor-pointer">✅ Retour Capteur Réel</button>` : ''}
+        ${s.mutedByUserPref ? `<div class="p-2 rounded-lg bg-white/90 border border-black/10 text-[10.5px] text-[#57534E]">🔕 <strong>Alerte silencieuse :</strong> vous avez désactivé ce thème dans vos préférences. <button type="button" onclick="openAlertsModal()" class="underline font-bold text-[#92400E] cursor-pointer">Réactiver</button></div>` : ''}
+
+        <!-- Alertes 100 % optionnelles & Test démo -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-black/10 text-[10px]">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="font-bold opacity-80">🎬 Démo :</span>
+            <button type="button" onclick="runAutomatedOfficialAlertSentinel('fire')" class="px-2 py-0.5 rounded-md bg-[#DC2626] text-white font-bold cursor-pointer">🔥 Feu</button>
+            <button type="button" onclick="runAutomatedOfficialAlertSentinel('drought')" class="px-2 py-0.5 rounded-md bg-[#EA580C] text-white font-bold cursor-pointer">💧 Eau/RGA</button>
+            <button type="button" onclick="runAutomatedOfficialAlertSentinel('repli')" class="px-2 py-0.5 rounded-md bg-[#1E3A5F] text-white font-bold cursor-pointer">🎭 Repli Ombrière</button>
+            ${s.simulated ? `<button type="button" onclick="runAutomatedOfficialAlertSentinel(null)" class="px-2 py-0.5 rounded-md bg-[#1C1917] text-white font-bold cursor-pointer">✅ Réel</button>` : ''}
+          </div>
+          <button type="button" onclick="openAlertsModal()" class="px-2 py-0.5 rounded-md bg-white border border-black/15 text-[#1C1917] font-extrabold cursor-pointer">⚙️ Choisir mes alertes</button>
         </div>
       </div>
     `;
@@ -7213,18 +7243,62 @@ Donne EXACTEMENT 3 problèmes techniques courants récents (distincts de : ${exi
           </div>
         </details>
 
+        <details class="card-nimes p-3 text-xs border-[#FDE68A] bg-[#FFFBEB]">
+          <summary class="flex items-center justify-between gap-2 font-bold text-[#92400E] cursor-pointer list-none">
+            <span>🛡️ Vos Droits, Démarches &amp; Contacts (Eau, Argiles RGA 96 %, Feu OLD)</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white border border-[#FDE68A]">Ouvrir ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-[#FDE68A] space-y-2 text-[11px]">
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE] space-y-1">
+              <strong class="text-[#92400E]">🏠 Fissures / Argiles RGA (96 % des bâtis à Uzès) — Vos droits CatNat</strong>
+              <p class="text-[#57534E]">1) Photographiez les fissures dès apparition · 2) Envoyez un signalement écrit à la <strong>Mairie d’Uzès (04 66 03 48 48)</strong> pour soutenir le dossier communal CatNat · 3) Après publication de l’arrêté au Journal Officiel, vous disposez de <strong>30 jours</strong> pour déclarer à votre assureur.</p>
+              <a href="https://www.georisques.gouv.fr/" target="_blank" rel="noopener" class="inline-block font-bold text-[#1E3A5F] underline">Vérifier ma parcelle sur Géorisques (BRGM) ↗</a>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE] space-y-1">
+              <strong class="text-[#1E3A5F]">💧 Sécheresse &amp; Eau (VigiEau) — Droits, Dérogations &amp; Aides</strong>
+              <p class="text-[#57534E]">Consultez vos <strong>droits exacts selon votre profil</strong> (potager, citerne, pro, agricole) et évitez toute amende. Aides économie d’eau &amp; rénovation : permanence <strong>France Rénov’ CC Pays d’Uzès (04 66 03 09 00)</strong>.</p>
+              <a href="https://vigieau.gouv.fr/" target="_blank" rel="noopener" class="inline-block font-bold text-[#1E3A5F] underline">Connaître mes droits sur VigiEau (30334) ↗</a>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE] space-y-1">
+              <strong class="text-[#2F5233]">🔥 Débroussaillement (OLD 50 m) — Vos droits &amp; solutions sans brûlage</strong>
+              <p class="text-[#57534E]">Obligatoire à 50 m du bâti. Si la zone déborde chez un voisin, la loi encadre votre droit de mise en demeure/accès. Broyage &amp; déchèteries (brûlage interdit) : <strong>CC Pays d’Uzès (04 66 03 09 00)</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="card-nimes p-3 text-xs border-[#BBF7D0] bg-[#F7FBF8]">
+          <summary class="flex items-center justify-between gap-2 font-bold text-[#2F5233] cursor-pointer list-none">
+            <span>🚌 Bus de la CCPU, Cars liO (TGV) &amp; Accès Marchés / PMR</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white border border-[#BBF7D0]">Ouvrir ▾</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-[#BBF7D0] space-y-2 text-[11px]">
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE] space-y-1">
+              <strong>🚌 Se déplacer sans voiture en Uzège</strong>
+              <p class="text-[#57534E]"><strong>Bus de la CCPU</strong> (35 communes) + <strong>Cars liO</strong> : 115 (Alès ↔ Uzès ↔ Avignon), 121/152 (Nîmes), <strong>126 (Gare TGV Nîmes-Pont-du-Gard)</strong>. Zéro souci de stationnement les mercredis et samedis !</p>
+              <a href="https://www.lio-occitanie.fr/" target="_blank" rel="noopener" class="inline-block font-bold text-[#2F5233] underline">Horaires liO &amp; Bus CCPU ↗</a>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE] space-y-1">
+              <strong>🅿️ Alternatives pratiques les jours de Marché + 27 places PMR</strong>
+              <p class="text-[#57534E]">Évitez le centre saturé : grands parkings gratuits périphériques à 5–8 min à pied (<strong>Refuge 350 pl.</strong>, <strong>Pompidou 212 pl.</strong>, <strong>Serrebonnet 200 pl.</strong>), <strong>1h30 gratuite Q-Park Cordeliers</strong>, <strong>27 zones PMR</strong> (10 places devant L’Ombrière) &amp; paiement mobile sur voirie.</p>
+              <div class="flex flex-wrap gap-2 pt-0.5">
+                <a href="https://www.uzes.fr/vivre-a-uzes/mobilite-et-parkings/parkingsuzes/" target="_blank" rel="noopener" class="font-bold text-[#92400E] underline">Plan officiel &amp; PMR (uzes.fr) ↗</a>
+                <a href="https://www.uzes.fr/actualites/evolution-du-paiement-par-smartphone-a-uzes/" target="_blank" rel="noopener" class="font-bold text-[#1E3A5F] underline">Paiement smartphone ↗</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <details class="card-nimes p-3 text-xs border-[#BFDBFE] bg-[#F5F9FD]">
           <summary class="flex items-center justify-between gap-2 font-bold text-[#1E3A5F] cursor-pointer list-none">
-            <span>📅 Actualités &amp; Agenda officiel (Ville d’Uzès)</span>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EFF6FF]">Voir ▾</span>
+            <span>🎭 Culture, Nuits Musicales (Repli L’Ombrière) &amp; Fêtes d’Uzès</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EFF6FF]">Ouvrir ▾</span>
           </summary>
           <div class="mt-2.5 pt-2.5 border-t border-[#D6E4F2] space-y-2 text-[11px]">
-            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE]"><strong>🔥💧 Sentinel Uzège 24h/24 (VigiEau + Feu Garrigue + Gardon)</strong><div class="text-[#57534E] mt-0.5">Alertes officielles automatisées en temps réel sans intervention humaine</div></div>
-            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE]"><strong>🧺 Marchés d’Uzès — Mercredi (Producteurs) & Samedi</strong><div class="text-[#57534E] mt-0.5">Place aux Herbes · Terroir Duché d’Uzès, olives, vins & artisanat</div></div>
-            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE]"><strong>🎭 Saison L’Ombrière, Cinéma Le Capitol & Vallée de l’Eure</strong><div class="text-[#57534E] mt-0.5">Spectacles, visites Duché/Fenestrelle et patrimoine antique</div></div>
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE]"><strong>🎻 Les Nuits Musicales d’Uzès &amp; L’Ombrière</strong><div class="text-[#57534E] mt-0.5">Cour du Duché &amp; Évêché — en cas de vent/orage, repli immédiat à <strong>L’Ombrière</strong> (alerte Push optionnelle activable).</div></div>
+            <div class="bg-white rounded-xl p-2.5 border border-[#E4DCCE]"><strong>🍄 Fête de la Truffe Noire, Uzès Danse &amp; Fête Votive</strong><div class="text-[#57534E] mt-0.5">Marchés Mercredi (producteurs) &amp; Samedi Place aux Herbes · Cinéma Le Capitol · Saint-Quentin-la-Poterie.</div></div>
             <div class="flex justify-between items-center pt-1">
               <a href="https://www.uzes.fr/" target="_blank" rel="noopener" class="font-bold text-[#1E3A5F] hover:underline">Tout l’agenda sur uzes.fr ↗</a>
-              <button type="button" onclick="openAiDrawer(); handleAiQuery('Quelles sont les sorties et actualités à Uzès cette semaine ?');" class="font-bold text-[#92400E] cursor-pointer">✨ Demander à Uzéa</button>
+              <button type="button" onclick="openAlertsModal()" class="font-bold text-[#92400E] cursor-pointer">🔔 Activer alertes Repli Météo</button>
             </div>
           </div>
         </details>
